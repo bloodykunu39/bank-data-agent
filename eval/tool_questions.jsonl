@@ -1,0 +1,5 @@
+{"id": 1, "question": "What is the default risk of the loan on account 19?", "account_id": 19}
+{"id": 2, "question": "Is account 2 likely to default on its loan? Explain why.", "account_id": 2}
+{"id": 3, "question": "Give me the credit risk score for account 1787.", "account_id": 1787}
+{"id": 4, "question": "How risky is the loan held by account 11265?", "account_id": 11265}
+{"id": 5, "question": "Should we worry about account 1 defaulting?", "account_id": 1}

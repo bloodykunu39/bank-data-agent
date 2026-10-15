@@ -1,0 +1,68 @@
+"""Read-only access to the bank warehouse and the schema description given to the LLM."""
+from pathlib import Path
+
+import duckdb
+
+ROOT = Path(__file__).resolve().parent.parent
+DB_PATH = ROOT / "data" / "bank.duckdb"
+MAX_ROWS = 50  # rows returned to the model per query
+
+# Columns holding personal / third-party identifiers. They are left out of the
+# schema shown to the model, and the guardrail rejects any query that touches them.
+RESTRICTED_COLUMNS = {
+    "client": {"birth_date"},
+    "payment_order": {"recipient_account"},
+    "transactions": {"counterparty_account"},
+}
+
+SCHEMA_DOC = """\
+Czech retail bank, data from 1993-1998. Amounts are in CZK. DuckDB SQL dialect.
+
+account(account_id PK, district_id FK->district, statement_frequency, opened_date DATE)
+  statement_frequency: 'monthly' | 'weekly' | 'after_transaction'
+client(client_id PK, gender, birth_year INT, district_id FK->district)
+  gender: 'M' | 'F'
+disposition(disp_id PK, client_id FK->client, account_id FK->account, disp_type)
+  links clients to accounts. disp_type: 'owner' (exactly one per account) | 'user'
+card(card_id PK, disp_id FK->disposition, card_type, issued_date DATE)
+  card_type: 'classic' | 'junior' | 'gold'
+district(district_id PK, district_name, region, inhabitants, n_cities, urban_ratio,
+         avg_salary, unemployment_1995, unemployment_1996, entrepreneurs_per_1000,
+         crimes_1995, crimes_1996)
+  region: 'Prague','central Bohemia','south Bohemia','west Bohemia','north Bohemia',
+          'east Bohemia','south Moravia','north Moravia'
+loan(loan_id PK, account_id FK->account (max one loan per account), loan_date DATE, amount,
+     duration_months, monthly_payment, status, is_default BOOLEAN)
+  status: 'finished_ok' | 'finished_default' | 'running_ok' | 'running_in_debt'
+  is_default = status IN ('finished_default','running_in_debt')
+payment_order(order_id PK, account_id FK->account, recipient_bank, amount, purpose)
+  standing orders. purpose: 'household_payment' | 'insurance_payment' | 'loan_payment' | 'leasing' | NULL
+transactions(trans_id PK, account_id FK->account, trans_date DATE, direction, operation,
+             amount, balance, purpose, counterparty_bank)  -- 1.06M rows
+  direction: 'credit' | 'debit'
+  operation: 'cash_deposit' | 'collection_from_other_bank' | 'cash_withdrawal' |
+             'card_withdrawal' | 'remittance_to_other_bank' | NULL (interest credits)
+  purpose: 'household_payment' | 'insurance_payment' | 'loan_payment' | 'pension' |
+           'interest_credited' | 'penalty_interest' | 'statement_fee' | NULL
+  balance = account balance after the transaction
+
+Join paths:
+  region / district of an account: account.district_id = district.district_id
+  owner of an account: disposition (disp_type = 'owner') JOIN client ON client_id
+  cards of an account: card.disp_id = disposition.disp_id, then disposition.account_id
+  loan of an account: loan.account_id = account.account_id
+"""
+
+
+_db = None
+
+
+def connect() -> duckdb.DuckDBPyConnection:
+    """Cursor on a read-only database with file/network access disabled (second line of
+    defence). The database is opened once; settings are locked so SQL cannot undo them."""
+    global _db
+    if _db is None:
+        _db = duckdb.connect(str(DB_PATH), read_only=True)
+        _db.execute("SET enable_external_access = false")
+        _db.execute("SET lock_configuration = true")
+    return _db.cursor()
