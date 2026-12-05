@@ -6,6 +6,8 @@ Policy:
   3. no table functions or file readers (read_csv, glob, ...)
   4. restricted PII columns can never be referenced, selected via *, or leaked
      through whole-row references such as `SELECT c FROM client c`
+  5. no positional column references (`SELECT #3 FROM client`): they select a column
+     without naming it, so rule 4 could not see which column it is
 """
 import sqlglot
 from sqlglot import exp
@@ -54,6 +56,9 @@ def check_sql(sql: str) -> exp.Expression:
         fname = (func.name if isinstance(func, exp.Anonymous) else func.sql_name()).lower()
         if fname in BLOCKED_FUNCTIONS:
             raise GuardrailViolation(f"function '{fname}' is not allowed")
+
+    if any(True for _ in query.find_all(exp.PositionalColumn)):
+        raise GuardrailViolation("positional column references (#n) are not allowed; name the column")
 
     for col in query.find_all(exp.Column):
         name = col.name.lower()

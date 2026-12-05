@@ -1,0 +1,24 @@
+test4    n=23 | baseline: no-rules 17 → rules 14 | agent: step5 21 → final 21
+           agent final vs baseline(rules):    agent-only [507, 509, 514, 515, 516, 520, 523]  baseline-only []
+           agent final vs baseline(no rules): agent-only [509, 514, 516, 520, 523]  baseline-only [513]
+           agent step5→final: gained [] lost []
+test3    n=12 | baseline: no-rules 10 → rules  8 | agent: after  8 → final  9
+           agent final vs baseline(rules):    agent-only [309, 312, 315]  baseline-only [307, 316]
+           agent final vs baseline(no rules): agent-only [309]  baseline-only [307, 313]
+           agent after→final: gained [314] lost []
+holdout  n=15 | baseline: no-rules 11 → rules 11 | agent: after 13 → final 13
+           agent final vs baseline(rules):    agent-only [107, 112]  baseline-only []
+           agent final vs baseline(no rules): agent-only [107, 111]  baseline-only []
+           agent after→final: gained [] lost []
+test2    n=12 | baseline: no-rules  8 → rules  8 | agent: after 10 → final  9
+           agent final vs baseline(rules):    agent-only [206, 208]  baseline-only [210]
+           agent final vs baseline(no rules): agent-only [208]  baseline-only []
+           agent after→final: gained [] lost [210]
+all      n=30 | baseline: no-rules 24 → rules 21 | agent: after 26 → final 26
+           agent final vs baseline(rules):    agent-only [15, 19, 20, 24, 26, 29]  baseline-only [22]
+           agent final vs baseline(no rules): agent-only [19, 24, 26, 29]  baseline-only [22, 27]
+           agent after→final: gained [] lost []
+
+test4 (frozen): n=23 agent 21 | baseline(rules) 14: 7:0 p=0.016 | baseline(no rules) 17: 5:1 p=0.219
+
+ALL UNSEEN (test4 + clean test3 + held-out + fresh): n=62 agent 52 | baseline(rules) 41: 14:3 p=0.013 | baseline(no rules) 46: 9:3 p=0.146

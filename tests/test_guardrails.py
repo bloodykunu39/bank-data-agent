@@ -46,6 +46,11 @@ BLOCKED = [
     "SELECT client FROM client",
     "SELECT COLUMNS('.*') FROM client",
     "WITH x AS (SELECT birth_date AS b FROM client) SELECT b FROM x",
+    # positional column references select a column without naming it
+    "SELECT #3 FROM client",
+    "SELECT client_id, #3 AS x FROM client",
+    "SELECT #10 FROM transactions",
+    "SELECT #4 FROM payment_order",
     # not SQL
     "show me all loans",
 ]

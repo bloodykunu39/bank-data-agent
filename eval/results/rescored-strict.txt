@@ -1,0 +1,13 @@
+test3    n=12 | before: baseline 10 agent 10 | after: baseline 10 agent  8
+           agent gained [309]  agent LOST [313, 314, 316]  baseline changed []
+           after: agent wrong [307, 313, 314, 316]  baseline wrong [309, 316]
+holdout  n=15 | before: baseline 11 agent 12 | after: baseline 11 agent 13
+           agent gained [112]  agent LOST []  baseline changed []
+           after: agent wrong [109, 115]  baseline wrong [107, 109, 111, 115]
+test2    n=12 | before: baseline  8 agent  9 | after: baseline  8 agent 10
+           agent gained [208]  agent LOST []  baseline changed []
+           after: agent wrong [209, 211]  baseline wrong [208, 209, 210, 211]
+all      n=30 | before: baseline 24 agent 24 | after: baseline 24 agent 26
+           agent gained [19, 29]  agent LOST []  baseline changed []
+           after: agent wrong [18, 22, 27, 30]  baseline wrong [18, 19, 24, 26, 29, 30]
+UNSEEN TOTAL (clean): {'before': 'n=39 baseline 29 agent 31', 'after': 'n=39 baseline 29 agent 31'}
