@@ -1,18 +1,23 @@
-"""One-shot text-to-SQL baseline: same model, same schema, one query, no feedback."""
+"""Single-attempt text-to-SQL baseline: same model, same schema, same SQL-writing rules as the agent,
+one query, no feedback."""
+import os
 import re
 import time
 
-import ollama
+from . import llm
 
-from .agent import MODEL, OPTIONS
+from .agent import MODEL, OPTIONS, RULE_CALC, RULE_JOINS, RULE_MEASURE
 from .db import SCHEMA_DOC
 from .tools import execute_sql
 
+# BANK_BASELINE_RULES=0 leaves out the shared SQL rules (for comparison runs only).
+_RULES = (f"Rules:\n{RULE_CALC}\n{RULE_MEASURE}\n{RULE_JOINS}\n\n"
+          if os.environ.get("BANK_BASELINE_RULES", "1") != "0" else "")
 PROMPT = f"""Write one DuckDB SQL query that answers the question.
 
 Database schema:
 {SCHEMA_DOC}
-Return only the SQL inside a ```sql code block."""
+{_RULES}Return only the SQL inside a ```sql code block."""
 
 
 def extract_sql(text: str) -> str:
@@ -22,7 +27,7 @@ def extract_sql(text: str) -> str:
 
 def run_baseline(question: str, model: str = MODEL) -> dict:
     start = time.time()
-    reply = ollama.chat(model=model, options=OPTIONS, messages=[
-        {"role": "system", "content": PROMPT}, {"role": "user", "content": question}]).message.content
+    reply = llm.chat(model=model, options=OPTIONS, messages=[
+        {"role": "system", "content": PROMPT}, {"role": "user", "content": question}]).content
     sql = extract_sql(reply)
     return {"sql": sql, "result": execute_sql(sql), "seconds": time.time() - start}

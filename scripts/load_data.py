@@ -15,6 +15,8 @@ import pandas as pd
 import pymysql
 import pymysql.cursors
 
+from build_agent_db import main as build_agent_db
+
 ROOT = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "data" / "bank.duckdb"
 
@@ -117,6 +119,7 @@ def main() -> None:
         print(f"  {name:14s} {n:>9,} rows")
     con.close()
     print(f"Wrote {DB_PATH}")
+    build_agent_db()  # the agent's copy, without restricted personal-data columns
 
 
 if __name__ == "__main__":

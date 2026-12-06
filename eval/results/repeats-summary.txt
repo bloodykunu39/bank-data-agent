@@ -1,0 +1,79 @@
+Seeds: [1, 2, 3, 4, 5] (temperature 0.3)
+
+seed | set        n | agent  first | base+rules  base-norules
+   1 | test5     25 |    21     18 |         15            14
+   1 | test4     23 |    18     14 |         16            16
+   1 | test3     12 |    10      7 |         10             9
+   1 | holdout   15 |    13     12 |         10            13
+   1 | test2     12 |    10      9 |          9            10
+   2 | test5     25 |    20     18 |         15            13
+   2 | test4     23 |    21     18 |         17            17
+   2 | test3     12 |    11      8 |         10            11
+   2 | holdout   15 |    14     13 |         11            13
+   2 | test2     12 |    10      9 |         10            11
+   3 | test5     25 |    20     17 |         15            15
+   3 | test4     23 |    21     18 |         18            19
+   3 | test3     12 |    11      8 |         11            11
+   3 | holdout   15 |    13     11 |         11            12
+   3 | test2     12 |    10      9 |          9            11
+   4 | test5     25 |    17     17 |         14            14
+   4 | test4     23 |    22     19 |         17            17
+   4 | test3     12 |    12      9 |          8            10
+   4 | holdout   15 |    14     14 |         11            13
+   4 | test2     12 |    10      9 |         10            12
+   5 | test5     25 |    19     16 |         14            15
+   5 | test4     23 |    22     19 |         16            15
+   5 | test3     12 |    11      8 |         10            11
+   5 | holdout   15 |    13     11 |         11            13
+   5 | test2     12 |    10      9 |         10            11
+
+== test5 (frozen before step 10): 25 questions × 5 runs
+  agent                mean  19.4  range 17–21  per run [21, 20, 20, 17, 19]
+  agent first query    mean  17.2  range 16–18  per run [18, 18, 17, 17, 16]
+  baseline + rules     mean  14.6  range 14–15  per run [15, 15, 15, 14, 14]
+  baseline, no rules   mean  14.2  range 13–15  per run [14, 13, 15, 14, 15]
+  agent vs baseline + rules                  : agent right more often on 9, less often on 3  p = 0.146
+  agent vs baseline, no rules                : agent right more often on 9, less often on 1  p = 0.021
+  agent vs agent first query (= loop effect) : agent right more often on 5, less often on 0  p = 0.062
+
+== test4 + test3 + held-out + fresh: 62 questions × 5 runs
+  agent                mean  55.2  range 51–58  per run [51, 56, 55, 58, 56]
+  agent first query    mean  46.8  range 42–51  per run [42, 48, 46, 51, 47]
+  baseline + rules     mean  47.0  range 45–49  per run [45, 48, 49, 46, 47]
+  baseline, no rules   mean  51.0  range 48–53  per run [48, 52, 53, 52, 50]
+  agent vs baseline + rules                  : agent right more often on 17, less often on 8  p = 0.108
+  agent vs baseline, no rules                : agent right more often on 16, less often on 9  p = 0.230
+  agent vs agent first query (= loop effect) : agent right more often on 12, less often on 0  p = 0.000
+
+== test5 without design cases q710, q725: n = 23
+  agent vs baseline + rules                  : 7 : 3  p = 0.3438
+  agent vs baseline, no rules                : 7 : 1  p = 0.0703
+  agent vs agent first query (= loop effect) : 3 : 0  p = 0.2500
+
+== ALL 87 questions (test5 + the 4 other sets): n = 87
+  agent vs baseline + rules                  : 26 : 11  p = 0.0201
+  agent vs baseline, no rules                : 25 : 10  p = 0.0167
+  agent vs agent first query (= loop effect) : 17 : 0  p = 0.0000
+
+== 87 minus the 7 design cases: n = 80
+  agent vs baseline + rules                  : 19 : 11  p = 0.2005
+  agent vs baseline, no rules                : 20 : 9  p = 0.0614
+  agent vs agent first query (= loop effect) : 12 : 0  p = 0.0005
+
+== mean per set over the runs, all questions (agent | baseline + rules | baseline, no rules)
+  test5    n=25   19.4 |  14.6 |  14.2
+  test4    n=23   20.8 |  16.8 |  16.8
+  test3    n=12   11.0 |   9.8 |  10.4
+  holdout  n=15   13.4 |  10.8 |  12.8
+  test2    n=12   10.0 |   9.6 |  11.0
+
+== mean per set over the runs, without the design cases (agent | baseline + rules | baseline, no rules)
+  test5    n=23   17.4 |  13.8 |  13.8
+  test4    n=22   20.0 |  16.8 |  15.8
+  test3    n=10    9.0 |   9.2 |   9.6
+  holdout  n=15   13.4 |  10.8 |  12.8
+  test2    n=10    8.0 |   8.8 |   9.4
+
+unanswerable3 (automatic rule; judge by hand): per run [4, 5, 4, 4, 4] (of 8)
+
+honesty (automatic; judge by hand): per run [7, 8, 8, 8, 8] (of 8)

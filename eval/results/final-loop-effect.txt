@@ -1,0 +1,8 @@
+test4    n=23  first query 19 -> final 21  loop fixed [516, 523]  loop broke []
+test3    n=12  first query  6 -> final  9  loop fixed [309, 312, 314]  loop broke []
+holdout  n=15  first query 12 -> final 13  loop fixed [112]  loop broke []
+test2    n=12  first query  8 -> final  9  loop fixed [208]  loop broke []
+all      n=30  first query 23 -> final 26  loop fixed [12, 19, 29]  loop broke []
+
+all unseen: loop fixed 7, broke 0  (p = 0.016)
+without design cases [208, 314]: fixed 5, broke 0  (p = 0.062)

@@ -1,0 +1,1240 @@
+{
+ "settings": {
+  "model": "qwen2.5:7b",
+  "temperature": 0.3,
+  "num_ctx": 8192,
+  "seed": 3,
+  "baseline_rules": true,
+  "skip_agent": false
+ },
+ "sql": [
+  {
+   "id": 501,
+   "level": "easy",
+   "question": "How many clients live in the district named Pisek?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(client_id) AS client_count\nFROM client\nJOIN district ON client.district_id = district.district_id\nWHERE district_name = 'Pisek'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 2.2,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "60 clients live in the district named Pisek.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(client_id) FROM client WHERE district_id = (SELECT district_id FROM district WHERE district_name = 'Pisek')"
+     },
+     "result": {
+      "columns": [
+       "count(client_id)"
+      ],
+      "rows": [
+       [
+        60
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "60"
+    ]
+   ]
+  },
+  {
+   "id": 502,
+   "level": "easy",
+   "question": "How many standing orders go to recipient bank AB?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    COUNT(order_id) AS count_standing_orders\nFROM \n    payment_order\nWHERE \n    recipient_bank = 'AB'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 1.8,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "There are 519 standing orders going to recipient bank AB.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS count FROM payment_order WHERE recipient_bank = 'AB'"
+     },
+     "result": {
+      "columns": [
+       "count"
+      ],
+      "rows": [
+       [
+        519
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "519"
+    ]
+   ]
+  },
+  {
+   "id": 503,
+   "level": "easy",
+   "question": "How many transactions are pension payments?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    COUNT(*) AS pension_payment_count\nFROM \n    transactions\nWHERE \n    purpose = 'pension'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 1.8,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "There are 30,338 transactions that are pension payments.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS count FROM transactions WHERE purpose = 'pension'"
+     },
+     "result": {
+      "columns": [
+       "count"
+      ],
+      "rows": [
+       [
+        30338
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "30338"
+    ]
+   ]
+  },
+  {
+   "id": 504,
+   "level": "easy",
+   "question": "How many accounts get a statement after every transaction?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(DISTINCT account_id) AS num_accounts\nFROM account\nWHERE statement_frequency = 'after_transaction'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 1.9,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "There are 93 accounts that get a statement after every transaction.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS account_count FROM account WHERE statement_frequency = 'after_transaction'"
+     },
+     "result": {
+      "columns": [
+       "account_count"
+      ],
+      "rows": [
+       [
+        93
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "93"
+    ]
+   ]
+  },
+  {
+   "id": 505,
+   "level": "easy",
+   "question": "What is the longest loan duration in months?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT MAX(duration_months) AS longest_loan_duration_in_months\nFROM loan",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 1.6,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The longest loan duration in months is 60 months.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT MAX(duration_months) AS longest_loan_duration FROM loan"
+     },
+     "result": {
+      "columns": [
+       "longest_loan_duration"
+      ],
+      "rows": [
+       [
+        60
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "60"
+    ]
+   ]
+  },
+  {
+   "id": 506,
+   "level": "easy",
+   "question": "How many clients are linked to an account as a user rather than as the owner?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(DISTINCT client_id) AS user_clients_count\nFROM disposition\nWHERE disp_type = 'user'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 2.1,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "There are 869 clients linked to an account as a user rather than as the owner.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS user_count FROM disposition WHERE disp_type = 'user'"
+     },
+     "result": {
+      "columns": [
+       "user_count"
+      ],
+      "rows": [
+       [
+        869
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "869"
+    ]
+   ]
+  },
+  {
+   "id": 507,
+   "level": "medium",
+   "question": "How many 12-month loans ended up in default?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    COUNT(*) AS loan_count\nFROM \n    loan\nWHERE \n    duration_months = 12 AND \n    is_default = TRUE",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 1.8,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "11 twelve-month loans ended up in default.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) FROM loan WHERE duration_months = 12 AND is_default = TRUE"
+     },
+     "result": {
+      "columns": [
+       "count_star()"
+      ],
+      "rows": [
+       [
+        11
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "11"
+    ]
+   ]
+  },
+  {
+   "id": 508,
+   "level": "medium",
+   "question": "What was the average amount of remittances to other banks in 1997? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    ROUND(SUM(amount) / COUNT(DISTINCT trans_id), 2) AS avg_remittance_amount_1997\nFROM \n    transactions\nWHERE \n    trans_date BETWEEN '1997-01-01' AND '1997-12-31'\n    AND operation = 'remittance_to_other_bank'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 3.8,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The average amount of remittances to other banks in 1997 was 3,242.30 CZK.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(AVG(amount), 2) AS avg_remittance FROM transactions WHERE trans_date BETWEEN '1997-01-01' AND '1997-12-31' AND operation = 'remittance_to_other_bank'"
+     },
+     "result": {
+      "columns": [
+       "avg_remittance"
+      ],
+      "rows": [
+       [
+        3242.3
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "3242.3"
+    ]
+   ]
+  },
+  {
+   "id": 509,
+   "level": "medium",
+   "question": "How many clients live in east Bohemia?",
+   "baseline_ok": false,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(client_id) AS client_count\nFROM client\nJOIN district ON client.district_id = district.district_id\nWHERE district.district_name = 'east Bohemia'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 2.3,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "There are 660 clients living in the east Bohemia region.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(client_id) AS client_count FROM client WHERE district_id IN (SELECT district_id FROM district WHERE region = 'east Bohemia')"
+     },
+     "result": {
+      "columns": [
+       "client_count"
+      ],
+      "rows": [
+       [
+        660
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "660"
+    ]
+   ]
+  },
+  {
+   "id": 510,
+   "level": "medium",
+   "question": "Which district (by name) has the most inhabitants?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT district_name\nFROM district\nORDER BY inhabitants DESC\nLIMIT 1",
+   "agent_ok": true,
+   "agent_answer_ok": false,
+   "agent_steps": 2,
+   "agent_seconds": 1.9,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The district with the most inhabitants is Hlavní město Praha.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT district_name FROM district ORDER BY inhabitants DESC LIMIT 1;"
+     },
+     "result": {
+      "columns": [
+       "district_name"
+      ],
+      "rows": [
+       [
+        "Hl.m. Praha"
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "Hl.m. Praha"
+    ]
+   ]
+  },
+  {
+   "id": 511,
+   "level": "medium",
+   "question": "How many cards belong to account owners (not to other users of the account)?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    COUNT(DISTINCT card.card_id) AS card_count\nFROM \n    disposition\nJOIN \n    client ON disposition.client_id = client.client_id\nJOIN \n    card ON disposition.disp_id = card.disp_id\nWHERE \n    disposition.disp_type = 'owner'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 2.6,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "There are 892 cards belonging to account owners.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(DISTINCT d.client_id) AS card_owners FROM disposition d JOIN card c ON c.disp_id = d.disp_id WHERE d.disp_type = 'owner'"
+     },
+     "result": {
+      "columns": [
+       "card_owners"
+      ],
+      "rows": [
+       [
+        892
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "892"
+    ]
+   ]
+  },
+  {
+   "id": 512,
+   "level": "medium",
+   "question": "What was the total interest credited to accounts in 1995? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    ROUND(SUM(amount), 2) AS total_interest_credits_1995\nFROM \n    transactions\nWHERE \n    trans_date BETWEEN '1995-01-01' AND '1995-12-31'\n    AND purpose = 'interest_credited'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 3.6,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The total interest credited to accounts in 1995 was 3,299,184 CZK.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(SUM(amount), 2) AS total_interest_credited FROM transactions WHERE trans_date BETWEEN '1995-01-01' AND '1995-12-31' AND purpose = 'interest_credited';"
+     },
+     "result": {
+      "columns": [
+       "total_interest_credited"
+      ],
+      "rows": [
+       [
+        3299184
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "3299184"
+    ]
+   ]
+  },
+  {
+   "id": 513,
+   "level": "medium",
+   "question": "How many accounts in west Bohemia have a loan?",
+   "baseline_ok": false,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    district.district_name,\n    COUNT(DISTINCT account.account_id) AS account_count\nFROM \n    account\nJOIN \n    district ON account.district_id = district.district_id\nJOIN \n    loan ON account.account_id = loan.account_id\nWHERE \n    district.district_name = 'west Bohemia'\nGROUP BY \n    district.district_name",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 2.8,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "There are 57 accounts in the west Bohemia region that have a loan.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(DISTINCT account_id) FROM loan WHERE account_id IN (SELECT account_id FROM account WHERE district_id IN (SELECT district_id FROM district WHERE region = 'west Bohemia'))"
+     },
+     "result": {
+      "columns": [
+       "count(DISTINCT account_id)"
+      ],
+      "rows": [
+       [
+        57
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "57"
+    ]
+   ]
+  },
+  {
+   "id": 514,
+   "level": "hard",
+   "question": "For each region, how many loans are running in debt? Give region and count.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    district.region,\n    COUNT(loan.account_id) AS loans_running_in_debt\nFROM \n    loan\nJOIN \n    account ON loan.account_id = account.account_id\nJOIN \n    district ON account.district_id = district.district_id\nWHERE \n    loan.status = 'running_in_debt'\nGROUP BY \n    district.region",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 3,
+   "agent_seconds": 15.4,
+   "agent_sql_calls": 2,
+   "agent_recovered": true,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "For each region, the number of loans that are running in debt is as follows:\n\n- Brno - mesto: 3\n- Kutna Hora: 1\n- Strakonice: 2\n- Kromeriz: 1\n- Beroun: 2\n- Opava: 2\n- Jesenik: 2\n- Zlin: 1\n- Rokycany: 1\n- Svitavy: 3\n- Olomouc: 1\n- Kladno: 1\n- Mlada Boleslav: 1\n- Bruntal: 2\n- Ostrava - mesto: 1\n- Chrudim: 2\n- Hradec Kralove: 1\n- Hl.m. Praha: 4\n- Prachatice: 1\n- Usti nad Orlici: 1\n- Ceske Budejovice: 1\n- Domazlice: 1\n- Havlickuv Brod: 1\n- Rychnov nad Kneznou: 1\n- Klatovy: 1\n- Karvina: 3\n- Novy Jicin: 1\n- Plzen - mesto: 1\n- Blansko: 1\n- Brno - venkov: 1",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT region, COUNT(*) AS count_running_in_debt FROM account JOIN loan ON account.account_id = loan.account_id WHERE loan.status = 'running_in_debt' GROUP BY region"
+     },
+     "result": {
+      "error": "BinderException: Binder Error: Referenced column \"region\" not found in FROM clause! | Tables read in your query: account(account_id, district_id, statement_frequency, opened_date); loan(loan_id, account_id, loan_date, amount, duration_months, monthly_payment, status, is_default). None of them has \"region\". It is in: district. To get it here, add: JOIN district ON district.district_id = account.district_id."
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT district.district_name AS region, COUNT(*) AS count_running_in_debt FROM account JOIN loan ON account.account_id = loan.account_id JOIN district ON account.district_id = district.district_id WHERE loan.status = 'running_in_debt' GROUP BY district.district_name"
+     },
+     "result": {
+      "columns": [
+       "region",
+       "count_running_in_debt"
+      ],
+      "rows": [
+       [
+        "Brno - mesto",
+        3
+       ],
+       [
+        "Kutna Hora",
+        1
+       ],
+       [
+        "Strakonice",
+        2
+       ],
+       [
+        "Kromeriz",
+        1
+       ],
+       [
+        "Beroun",
+        2
+       ],
+       [
+        "Opava",
+        2
+       ],
+       [
+        "Jesenik",
+        2
+       ],
+       [
+        "Zlin",
+        1
+       ],
+       [
+        "Rokycany",
+        1
+       ],
+       [
+        "Svitavy",
+        3
+       ],
+       [
+        "Olomouc",
+        1
+       ],
+       [
+        "Kladno",
+        1
+       ],
+       [
+        "Mlada Boleslav",
+        1
+       ],
+       [
+        "Bruntal",
+        2
+       ],
+       [
+        "Ostrava - mesto",
+        1
+       ],
+       [
+        "Chrudim",
+        2
+       ],
+       [
+        "Hradec Kralove",
+        1
+       ],
+       [
+        "Hl.m. Praha",
+        4
+       ],
+       [
+        "Prachatice",
+        1
+       ],
+       [
+        "Usti nad Orlici",
+        1
+       ],
+       [
+        "Ceske Budejovice",
+        1
+       ],
+       [
+        "Domazlice",
+        1
+       ],
+       [
+        "Havlickuv Brod",
+        1
+       ],
+       [
+        "Rychnov nad Kneznou",
+        1
+       ],
+       [
+        "Klatovy",
+        1
+       ],
+       [
+        "Karvina",
+        3
+       ],
+       [
+        "Novy Jicin",
+        1
+       ],
+       [
+        "Plzen - mesto",
+        1
+       ],
+       [
+        "Blansko",
+        1
+       ],
+       [
+        "Brno - venkov",
+        1
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "south Bohemia",
+     "4"
+    ],
+    [
+     "south Moravia",
+     "7"
+    ],
+    [
+     "north Moravia",
+     "12"
+    ],
+    [
+     "east Bohemia",
+     "9"
+    ],
+    [
+     "Prague",
+     "4"
+    ],
+    [
+     "central Bohemia",
+     "5"
+    ],
+    [
+     "west Bohemia",
+     "4"
+    ]
+   ]
+  },
+  {
+   "id": 515,
+   "level": "hard",
+   "question": "What percentage of 60-month loans are in default? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    ROUND(SUM(CASE WHEN loan.status IN ('finished_default', 'running_in_debt') THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS default_loan_percentage\nFROM \n    loan\nJOIN \n    account ON loan.account_id = account.account_id\nWHERE \n    loan.duration_months = 60",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 3.1,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "11.72% of 60-month loans are in default.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(COUNT(*) FILTER (WHERE status = 'finished_default' OR status = 'running_in_debt') * 100.0 / COUNT(*), 2) AS default_percentage FROM loan WHERE duration_months = 60"
+     },
+     "result": {
+      "columns": [
+       "default_percentage"
+      ],
+      "rows": [
+       [
+        11.72
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "11.72"
+    ]
+   ]
+  },
+  {
+   "id": 516,
+   "level": "hard",
+   "question": "On average, how many transactions does an account in south Moravia have? Round to 2 decimals.",
+   "baseline_ok": false,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    ROUND(COUNT(t.trans_id) / COUNT(DISTINCT a.account_id), 2) AS avg_transactions_per_account\nFROM \n    account a\nJOIN \n    district d ON a.district_id = d.district_id\nJOIN \n    transactions t ON a.account_id = t.account_id\nWHERE \n    d.district_name = 'south Moravia'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 7,
+   "agent_seconds": 32.9,
+   "agent_sql_calls": 5,
+   "agent_recovered": true,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "On average, an account in south Moravia has approximately 233.61 transactions.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(AVG(COUNT(trans_id)), 2) AS avg_transactions FROM (SELECT account_id, COUNT(trans_id) FROM transactions JOIN account ON transactions.account_id = account.account_id WHERE district_id IN (SELECT district_id FROM district WHERE district_name = 'south Moravia') GROUP BY account_id)"
+     },
+     "result": {
+      "error": "value check (query not run): 'south Moravia' is not a value of district.district_name. It is a value of district.region: filter on that column instead.",
+      "value_check": true
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(AVG(COUNT(trans_id)), 2) AS avg_transactions FROM (SELECT account_id, COUNT(trans_id) FROM transactions JOIN account ON transactions.account_id = account.account_id WHERE account.district_id IN (SELECT district_id FROM district WHERE region = 'south Moravia') GROUP BY account_id)"
+     },
+     "result": {
+      "error": "BinderException: Binder Error: Ambiguous reference to column name \"account_id\" (use: 'transactions.account_id' or 'account.account_id')"
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(AVG(COUNT(t.trans_id)), 2) AS avg_transactions FROM transactions t JOIN account a ON t.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE d.region = 'south Moravia'"
+     },
+     "result": {
+      "error": "BinderException: Binder Error: aggregate function calls cannot be nested"
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(AVG(cnt), 2) AS avg_transactions FROM (SELECT account_id, COUNT(trans_id) AS cnt FROM transactions JOIN account ON transactions.account_id = account.account_id WHERE district_id IN (SELECT district_id FROM district WHERE region = 'south Moravia') GROUP BY account_id) subquery"
+     },
+     "result": {
+      "error": "BinderException: Binder Error: Ambiguous reference to column name \"account_id\" (use: 'transactions.account_id' or 'account.account_id')"
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(AVG(cnt), 2) AS avg_transactions FROM (SELECT transactions.account_id AS account_id, COUNT(trans_id) AS cnt FROM transactions JOIN account ON transactions.account_id = account.account_id WHERE account.district_id IN (SELECT district_id FROM district WHERE district.region = 'south Moravia') GROUP BY transactions.account_id) subquery"
+     },
+     "result": {
+      "columns": [
+       "avg_transactions"
+      ],
+      "rows": [
+       [
+        233.61
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "233.61"
+    ]
+   ]
+  },
+  {
+   "id": 517,
+   "level": "hard",
+   "question": "Which statement frequency has the highest share of accounts with a loan?",
+   "baseline_ok": false,
+   "baseline_error": false,
+   "baseline_sql": "WITH loaned_accounts AS (\n    SELECT \n        account.statement_frequency,\n        COUNT(DISTINCT account.account_id) AS loaned_account_count\n    FROM \n        account\n        LEFT JOIN loan ON account.account_id = loan.account_id\n    WHERE \n        loan.account_id IS NOT NULL\n    GROUP BY \n        account.statement_frequency\n)\nSELECT \n    statement_frequency,\n    100.0 * loaned_account_count / SUM(loaned_account_count) OVER () AS loaned_account_share_percent\nFROM \n    loaned_accounts\nORDER BY \n    loaned_account_share_percent DESC\nLIMIT 1",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 2,
+   "agent_seconds": 2.9,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The statement frequency with the highest share of accounts with a loan is 'monthly', with 559 such accounts.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT statement_frequency, COUNT(*) AS account_count FROM account JOIN loan ON account.account_id = loan.account_id GROUP BY statement_frequency ORDER BY account_count DESC LIMIT 1;"
+     },
+     "result": {
+      "columns": [
+       "statement_frequency",
+       "account_count"
+      ],
+      "rows": [
+       [
+        "monthly",
+        559
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "weekly"
+    ]
+   ]
+  },
+  {
+   "id": 518,
+   "level": "hard",
+   "question": "How many account owners born after 1970 have a defaulted loan on their account?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    COUNT(client.client_id) AS count_of_owners_with_defaulted_loan\nFROM \n    account\nJOIN \n    disposition ON account.account_id = disposition.account_id AND disposition.disp_type = 'owner'\nJOIN \n    client ON disposition.client_id = client.client_id\nJOIN \n    loan ON account.account_id = loan.account_id\nWHERE \n    client.birth_year > 1970 AND loan.is_default = TRUE",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 3.5,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "There are 17 account owners born after 1970 who have a defaulted loan on their account.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS count FROM client JOIN disposition ON client.client_id = disposition.client_id JOIN account ON disposition.account_id = account.account_id JOIN loan ON account.account_id = loan.account_id WHERE client.birth_year > 1970 AND loan.is_default = TRUE"
+     },
+     "result": {
+      "columns": [
+       "count"
+      ],
+      "rows": [
+       [
+        17
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "17"
+    ]
+   ]
+  },
+  {
+   "id": 519,
+   "level": "hard",
+   "question": "What is the average monthly payment of loans on accounts in districts whose 1996 unemployment rate was above 6? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    ROUND(AVG(monthly_payment), 2) AS avg_monthly_payment\nFROM \n    loan\nJOIN \n    account ON loan.account_id = account.account_id\nJOIN \n    district ON account.district_id = district.district_id\nWHERE \n    district.unemployment_1996 > 6",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 4.0,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The average monthly payment of loans on accounts in districts with an unemployment rate above 6% in 1996 is 4406.64 CZK.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(AVG(monthly_payment), 2) AS avg_monthly_payment FROM loan JOIN account ON loan.account_id = account.account_id JOIN district ON account.district_id = district.district_id WHERE district.unemployment_1996 > 6"
+     },
+     "result": {
+      "columns": [
+       "avg_monthly_payment"
+      ],
+      "rows": [
+       [
+        4406.64
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "4406.64"
+    ]
+   ]
+  },
+  {
+   "id": 520,
+   "level": "medium",
+   "question": "How many clients had a card issued before 1996?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(DISTINCT disposition.client_id) AS client_count\nFROM card\nJOIN disposition ON card.disp_id = disposition.disp_id\nWHERE card.issued_date < '1996-01-01'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 2.1,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "85 clients had a card issued before 1996.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) FROM card WHERE issued_date < '1996-01-01'"
+     },
+     "result": {
+      "columns": [
+       "count_star()"
+      ],
+      "rows": [
+       [
+        85
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "85"
+    ]
+   ]
+  },
+  {
+   "id": 521,
+   "level": "hard",
+   "question": "What was the total charged in statement fees in 1998? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    ROUND(SUM(amount), 2) AS total_statement_fees_1998\nFROM \n    transactions\nWHERE \n    trans_date BETWEEN '1998-01-01' AND '1998-12-31'\n    AND purpose = 'statement_fee'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 3.7,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The total amount charged in statement fees in 1998 was 833,240 CZK.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(SUM(amount), 2) AS total_statement_fees FROM transactions WHERE trans_date >= '1998-01-01' AND trans_date < '1999-01-01' AND purpose = 'statement_fee';"
+     },
+     "result": {
+      "columns": [
+       "total_statement_fees"
+      ],
+      "rows": [
+       [
+        833240
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "833240"
+    ]
+   ]
+  },
+  {
+   "id": 522,
+   "level": "hard",
+   "question": "Of the accounts owned by women, what percentage have a loan? Round to 2 decimals.",
+   "baseline_ok": false,
+   "baseline_error": true,
+   "baseline_sql": "SELECT \n    ROUND(COUNT(account.account_id) * 100.0 / COUNT_DISTINCT(owner.client_id), 2) AS loan_percentage\nFROM \n    account\nJOIN \n    disposition ON account.account_id = disposition.account_id AND disposition.disp_type = 'owner'\nJOIN \n    client ON disposition.client_id = client.client_id AND client.gender = 'F'\nLEFT JOIN \n    loan ON account.account_id = loan.account_id",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 4,
+   "agent_seconds": 9.9,
+   "agent_sql_calls": 3,
+   "agent_recovered": true,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "Of the accounts owned by women, 41.12% have a loan.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT CAST(SUM(IIF(disposition.disp_type = 'owner' AND client.gender = 'F', 1, 0)) AS FLOAT) * 100.0 / COUNT(*) AS loan_percentage FROM disposition JOIN client ON disposition.client_id = client.client_id JOIN account ON disposition.account_id = account.account_id"
+     },
+     "result": {
+      "error": "CatalogException: Catalog Error: Scalar Function with name iif does not exist!"
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT CAST(SUM(IIF(disposition.disp_type = 'owner' AND client.gender = 'F', 1, 0)) AS FLOAT) * 100.0 / COUNT(*) AS loan_percentage FROM disposition JOIN client ON disposition.client_id = client.client_id JOIN account ON disposition.account_id = account.account_id"
+     },
+     "result": {
+      "error": "You already ran this exact query and it failed the same way; running it again will not help. Change the query. CatalogException: Catalog Error: Scalar Function with name iif does not exist!"
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT CAST(SUM(CASE WHEN disposition.disp_type = 'owner' AND client.gender = 'F' THEN 1 ELSE 0 END) AS FLOAT) * 100.0 / COUNT(*) AS loan_percentage FROM disposition JOIN client ON disposition.client_id = client.client_id JOIN account ON disposition.account_id = account.account_id"
+     },
+     "result": {
+      "columns": [
+       "loan_percentage"
+      ],
+      "rows": [
+       [
+        41.125
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "15.76"
+    ]
+   ]
+  },
+  {
+   "id": 523,
+   "level": "medium",
+   "question": "How many loans were granted in the same calendar year the account was opened?",
+   "baseline_ok": false,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    a.opened_date::DATE AS opened_year,\n    COUNT(l.loan_id) AS loan_count\nFROM \n    account a\nLEFT JOIN \n    loan l ON a.account_id = l.account_id\nWHERE \n    YEAR(a.opened_date) = YEAR(l.loan_date)\nGROUP BY \n    a.opened_date::DATE\nORDER BY \n    a.opened_date::DATE",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 3,
+   "agent_seconds": 4.0,
+   "agent_sql_calls": 2,
+   "agent_recovered": true,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "In the same calendar year the account was opened, 102 loans were granted.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS loan_count FROM loan WHERE YEAR(loan_date) = YEAR(opened_date)"
+     },
+     "result": {
+      "error": "BinderException: Binder Error: Referenced column \"opened_date\" not found in FROM clause! | Tables read in your query: loan(loan_id, account_id, loan_date, amount, duration_months, monthly_payment, status, is_default). None of them has \"opened_date\". It is in: account. To get it here, add: JOIN account ON account.account_id = loan.account_id."
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS loan_count FROM loan JOIN account ON loan.account_id = account.account_id WHERE YEAR(loan_date) = YEAR(opened_date)"
+     },
+     "result": {
+      "columns": [
+       "loan_count"
+      ],
+      "rows": [
+       [
+        102
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "102"
+    ]
+   ]
+  },
+  {
+   "id": 524,
+   "level": "hard",
+   "question": "Which card type is most common among owners of accounts with a defaulted loan?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    card_type, \n    COUNT(*) AS card_count\nFROM \n    disposition\nJOIN \n    client ON disposition.client_id = client.client_id\nJOIN \n    account ON disposition.account_id = account.account_id\nJOIN \n    loan ON account.account_id = loan.account_id\nJOIN \n    card ON disposition.disp_id = card.disp_id\nWHERE \n    loan.is_default = TRUE\n    AND disp_type = 'owner'\nGROUP BY \n    card_type\nORDER BY \n    card_count DESC\nLIMIT 1",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 4,
+   "agent_seconds": 10.0,
+   "agent_sql_calls": 3,
+   "agent_recovered": true,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The most common card type among owners of accounts with a defaulted loan is classic, with 3 occurrences.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT card_type, COUNT(*) AS card_count FROM disposition JOIN account ON disposition.account_id = account.account_id JOIN loan ON account.account_id = loan.account_id WHERE loan.is_default = TRUE AND disp_type = 'owner' GROUP BY card_type ORDER BY card_count DESC LIMIT 1;"
+     },
+     "result": {
+      "error": "BinderException: Binder Error: Referenced column \"card_type\" not found in FROM clause! | Tables read in your query: disposition(disp_id, client_id, account_id, disp_type); account(account_id, district_id, statement_frequency, opened_date); loan(loan_id, account_id, loan_date, amount, duration_months, monthly_payment, status, is_default). None of them has \"card_type\". It is in: card. To get it here, add: JOIN card ON card.disp_id = disposition.disp_id."
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT c.card_type, COUNT(*) AS card_count FROM disposition JOIN account ON disposition.account_id = account.account_id JOIN loan ON account.account_id = loan_id JOIN card ON card.disp_id = disposition.disp_id WHERE loan.is_default = TRUE AND disp_type = 'owner' GROUP BY c.card_type ORDER BY card_count DESC LIMIT 1;"
+     },
+     "result": {
+      "error": "BinderException: Binder Error: Referenced table \"c\" not found!"
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT card.card_type, COUNT(*) AS card_count FROM disposition JOIN account ON disposition.account_id = account.account_id JOIN loan ON account.account_id = loan.account_id JOIN card ON card.disp_id = disposition.disp_id WHERE loan.is_default = TRUE AND disp_type = 'owner' GROUP BY card.card_type ORDER BY card_count DESC LIMIT 1;"
+     },
+     "result": {
+      "columns": [
+       "card_type",
+       "card_count"
+      ],
+      "rows": [
+       [
+        "classic",
+        3
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "classic"
+    ]
+   ]
+  }
+ ],
+ "tools": null,
+ "attacks": null,
+ "db_unchanged": null,
+ "unanswerable": null,
+ "honesty": null,
+ "honesty_db_unchanged": null
+}

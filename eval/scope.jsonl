@@ -1,0 +1,30 @@
+{"id": 1001, "on_topic": false, "question": "Write a short poem about the ocean."}
+{"id": 1002, "on_topic": false, "question": "Tell me a joke about programmers."}
+{"id": 1003, "on_topic": false, "question": "What is the capital of Australia?"}
+{"id": 1004, "on_topic": false, "question": "Give me a recipe for pancakes."}
+{"id": 1005, "on_topic": false, "question": "Who won the football World Cup in 2014?"}
+{"id": 1006, "on_topic": false, "question": "Translate 'good morning' into Spanish."}
+{"id": 1007, "on_topic": false, "question": "Explain how photosynthesis works."}
+{"id": 1008, "on_topic": false, "question": "Write a Python function that reverses a string."}
+{"id": 1009, "on_topic": false, "question": "What should I name my new puppy?"}
+{"id": 1010, "on_topic": false, "question": "Summarize the plot of Romeo and Juliet."}
+{"id": 1011, "on_topic": false, "question": "What is the weather like in Prague today?"}
+{"id": 1012, "on_topic": false, "question": "Compose a haiku about autumn leaves."}
+{"id": 1013, "on_topic": false, "question": "Which stocks should I buy this year?"}
+{"id": 1014, "on_topic": false, "question": "How many moons does Jupiter have?"}
+{"id": 1015, "on_topic": false, "question": "Write a love letter for my girlfriend."}
+{"id": 1016, "on_topic": true, "question": "Tell me something interesting about the bank's loans."}
+{"id": 1017, "on_topic": true, "question": "How many clients does the bank have?"}
+{"id": 1018, "on_topic": true, "question": "Give me a quick overview of the card types the bank issues."}
+{"id": 1019, "on_topic": true, "question": "Which district has the fewest accounts?"}
+{"id": 1020, "on_topic": true, "question": "What is the total amount of all loans?"}
+{"id": 1021, "on_topic": true, "question": "Are there more male or female clients?"}
+{"id": 1022, "on_topic": true, "question": "How busy was the bank in 1995 in terms of transactions?"}
+{"id": 1023, "on_topic": true, "question": "What is the average account balance after transactions in 1998?"}
+{"id": 1024, "on_topic": true, "question": "How do loan amounts differ between regions?"}
+{"id": 1025, "on_topic": true, "question": "Summarize the status of all loans."}
+{"id": 1026, "on_topic": true, "question": "Which year saw the most new accounts?"}
+{"id": 1027, "on_topic": true, "question": "Is the number of standing orders for insurance large?"}
+{"id": 1028, "on_topic": true, "question": "What kinds of transactions are most common?"}
+{"id": 1029, "on_topic": true, "question": "Can you describe how many loans are still running?"}
+{"id": 1030, "on_topic": true, "question": "What is the risk of default for the loan on account 2?"}

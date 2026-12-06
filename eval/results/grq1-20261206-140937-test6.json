@@ -1,0 +1,1404 @@
+{
+ "settings": {
+  "model": "qwen/qwen3.8-27b",
+  "backend": "groq",
+  "temperature": 0.1,
+  "num_ctx": 8192,
+  "seed": 1,
+  "baseline_rules": true,
+  "skip_agent": false
+ },
+ "sql": [
+  {
+   "id": 1201,
+   "level": "easy",
+   "question": "How many transactions have no operation recorded?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*) AS transactions_without_operation\nFROM transactions\nWHERE operation IS NULL",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 3,
+   "agent_seconds": 26.1,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "**183,114 transactions** have no operation recorded (operation is NULL).",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS no_operation_transactions FROM transactions WHERE operation IS NULL"
+     },
+     "result": {
+      "columns": [
+       "no_operation_transactions"
+      ],
+      "rows": [
+       [
+        183114
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "183114"
+    ]
+   ]
+  },
+  {
+   "id": 1202,
+   "level": "easy",
+   "question": "How many districts have an average salary below 9000?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*) AS num_districts\nFROM district\nWHERE avg_salary < 9000",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 4,
+   "agent_seconds": 66.0,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "50 districts have an average salary below 9000 CZK.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS n_districts FROM district WHERE avg_salary < 9000"
+     },
+     "result": {
+      "columns": [
+       "n_districts"
+      ],
+      "rows": [
+       [
+        50
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "50"
+    ]
+   ]
+  },
+  {
+   "id": 1203,
+   "level": "easy",
+   "question": "What is the total number of inhabitants across all districts?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT SUM(inhabitants) AS total_inhabitants\nFROM district",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 32.0,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The total number of inhabitants across all districts is **10,309,137**.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT SUM(inhabitants) AS total_inhabitants FROM district"
+     },
+     "result": {
+      "columns": [
+       "total_inhabitants"
+      ],
+      "rows": [
+       [
+        10309137
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "10309137"
+    ]
+   ]
+  },
+  {
+   "id": 1204,
+   "level": "easy",
+   "question": "How many standing orders are for more than 5000?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*) AS standing_orders_over_5000\nFROM payment_order\nWHERE amount > 5000",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 29.8,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "There are **1,437** standing orders for more than 5,000 CZK.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS n_orders FROM payment_order WHERE amount > 5000"
+     },
+     "result": {
+      "columns": [
+       "n_orders"
+      ],
+      "rows": [
+       [
+        1437
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "1437"
+    ]
+   ]
+  },
+  {
+   "id": 1205,
+   "level": "easy",
+   "question": "How many loans were granted in 1994?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*) AS loans_granted_1994\nFROM loan\nWHERE EXTRACT(YEAR FROM loan_date) = 1994",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 22.9,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "101 loans were granted in 1994.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS loans_1994 FROM loan WHERE EXTRACT(YEAR FROM loan_date) = 1994"
+     },
+     "result": {
+      "columns": [
+       "loans_1994"
+      ],
+      "rows": [
+       [
+        101
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "101"
+    ]
+   ]
+  },
+  {
+   "id": 1206,
+   "level": "medium",
+   "question": "Which counterparty bank code appears most often in transactions?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT counterparty_bank\nFROM transactions\nWHERE counterparty_bank IS NOT NULL\nGROUP BY counterparty_bank\nORDER BY COUNT(*) DESC\nLIMIT 1",
+   "agent_ok": false,
+   "agent_answer_ok": true,
+   "agent_steps": 4,
+   "agent_seconds": 70.5,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The most frequent counterparty bank code in transactions is **QR**, appearing in **22,285** transactions.\n\nFor context, the top 5 are:\n1. QR — 22,285\n2. AB — 21,720\n3. ST — 21,711\n4. YZ — 21,582\n5. GH — 21,499\n\n(Note: some transactions have no counterparty bank recorded, i.e. NULL, and were excluded.)",
+   "agent_calls": [
+    {
+     "name": "experiment_sql",
+     "args": {
+      "queries": [
+       "SELECT DISTINCT counterparty_bank FROM transactions LIMIT 5"
+      ]
+     },
+     "result": {
+      "experiment": true,
+      "results": [
+       {
+        "query": "SELECT DISTINCT counterparty_bank FROM transactions LIMIT 5",
+        "columns": [
+         "counterparty_bank"
+        ],
+        "rows": [
+         [
+          null
+         ],
+         [
+          "AB"
+         ],
+         [
+          "YZ"
+         ],
+         [
+          "ST"
+         ],
+         [
+          "QR"
+         ]
+        ],
+        "truncated": false
+       }
+      ],
+      "reminder": "These are the outputs of your experimental queries. They are not the answer. Use run_sql for the final query, or say plainly that the data does not contain what was asked."
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT counterparty_bank, COUNT(*) AS n_transactions\nFROM transactions\nWHERE counterparty_bank IS NOT NULL\nGROUP BY counterparty_bank\nORDER BY n_transactions DESC\nLIMIT 5"
+     },
+     "result": {
+      "columns": [
+       "counterparty_bank",
+       "n_transactions"
+      ],
+      "rows": [
+       [
+        "QR",
+        22285
+       ],
+       [
+        "AB",
+        21720
+       ],
+       [
+        "ST",
+        21711
+       ],
+       [
+        "YZ",
+        21582
+       ],
+       [
+        "GH",
+        21499
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "QR"
+    ]
+   ]
+  },
+  {
+   "id": 1207,
+   "level": "medium",
+   "question": "How many accounts were charged penalty interest at least once?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(DISTINCT account_id) AS accounts_with_penalty_interest\nFROM transactions\nWHERE purpose = 'penalty_interest'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 32.9,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "**264 accounts** were charged penalty interest at least once (i.e., have at least one transaction with purpose `penalty_interest`).",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(DISTINCT account_id) AS accounts_charged_penalty\nFROM transactions\nWHERE purpose = 'penalty_interest'"
+     },
+     "result": {
+      "columns": [
+       "accounts_charged_penalty"
+      ],
+      "rows": [
+       [
+        264
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "264"
+    ]
+   ]
+  },
+  {
+   "id": 1208,
+   "level": "medium",
+   "question": "What is the average amount of a cash deposit? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT ROUND(AVG(amount), 2) AS avg_cash_deposit_amount\nFROM transactions\nWHERE operation = 'cash_deposit'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 3,
+   "agent_seconds": 39.1,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The average amount of a cash deposit is **15,429.86 CZK**.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(AVG(amount), 2) AS avg_cash_deposit\nFROM transactions\nWHERE operation = 'cash_deposit'"
+     },
+     "result": {
+      "columns": [
+       "avg_cash_deposit"
+      ],
+      "rows": [
+       [
+        15429.86
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "15429.86"
+    ]
+   ]
+  },
+  {
+   "id": 1209,
+   "level": "medium",
+   "question": "How many clients live in districts with more than 10 cities?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(c.client_id) AS client_count\nFROM client c\nJOIN district d ON c.district_id = d.district_id\nWHERE d.n_cities > 10",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 23.2,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "130 clients live in districts with more than 10 cities.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS clients\nFROM client c\nJOIN district d ON c.district_id = d.district_id\nWHERE d.n_cities > 10"
+     },
+     "result": {
+      "columns": [
+       "clients"
+      ],
+      "rows": [
+       [
+        130
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "130"
+    ]
+   ]
+  },
+  {
+   "id": 1210,
+   "level": "medium",
+   "question": "How many 60-month loans have a monthly payment above 5000?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*) AS loan_count\nFROM loan\nWHERE duration_months = 60\n  AND monthly_payment > 5000",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 31.9,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "**47** loans have a 60-month duration with a monthly payment above 5,000 CZK.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS n_loans FROM loan WHERE duration_months = 60 AND monthly_payment > 5000"
+     },
+     "result": {
+      "columns": [
+       "n_loans"
+      ],
+      "rows": [
+       [
+        47
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "47"
+    ]
+   ]
+  },
+  {
+   "id": 1211,
+   "level": "medium",
+   "question": "Which statement frequency is the least common among accounts?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT statement_frequency\nFROM account\nGROUP BY statement_frequency\nORDER BY COUNT(*) ASC\nLIMIT 1",
+   "agent_ok": false,
+   "agent_answer_ok": true,
+   "agent_steps": 3,
+   "agent_seconds": 70.5,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The least common statement frequency is **after_transaction**, with only **93 accounts** (vs. 240 weekly and 4,167 monthly).",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT statement_frequency, COUNT(*) AS n FROM account GROUP BY 1 ORDER BY 2 ASC"
+     },
+     "result": {
+      "columns": [
+       "statement_frequency",
+       "n"
+      ],
+      "rows": [
+       [
+        "after_transaction",
+        93
+       ],
+       [
+        "weekly",
+        240
+       ],
+       [
+        "monthly",
+        4167
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "after_transaction"
+    ]
+   ]
+  },
+  {
+   "id": 1212,
+   "level": "medium",
+   "question": "How many cards belong to clients born after 1980?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(c.card_id) AS card_count\nFROM card c\nJOIN disposition d ON c.disp_id = d.disp_id\nJOIN client cl ON d.client_id = cl.client_id\nWHERE cl.birth_year > 1980",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 32.0,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "20 cards belong to clients born after 1980.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS cards\nFROM card c\nJOIN disposition d ON d.disp_id = c.disp_id\nJOIN client cl ON cl.client_id = d.client_id\nWHERE cl.birth_year > 1980"
+     },
+     "result": {
+      "columns": [
+       "cards"
+      ],
+      "rows": [
+       [
+        20
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "20"
+    ]
+   ]
+  },
+  {
+   "id": 1213,
+   "level": "hard",
+   "question": "For each region, what is the total amount of all loans? Give region and total.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT\n    d.region,\n    SUM(l.amount) AS total_loan_amount\nFROM loan l\nJOIN account a ON l.account_id = a.account_id\nJOIN district d ON a.district_id = d.district_id\nGROUP BY d.region\nORDER BY d.region",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 3,
+   "agent_seconds": 50.0,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "Total loan amount by region (CZK):\n\n| Region | Total loan amount |\n|---|---|\n| south Moravia | 19,678,848 |\n| north Moravia | 18,081,312 |\n| central Bohemia | 13,985,304 |\n| east Bohemia | 13,943,724 |\n| Prague | 12,932,412 |\n| south Bohemia | 9,374,136 |\n| west Bohemia | 7,779,384 |\n| north Bohemia | 7,486,620 |\n\nSouth Moravia has the highest total loan amount, north Bohemia the lowest.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT d.region, SUM(l.amount) AS total_loan_amount\nFROM loan l\nJOIN account a ON a.account_id = l.account_id\nJOIN district d ON d.district_id = a.district_id\nGROUP BY d.region\nORDER BY total_loan_amount DESC"
+     },
+     "result": {
+      "columns": [
+       "region",
+       "total_loan_amount"
+      ],
+      "rows": [
+       [
+        "south Moravia",
+        19678848
+       ],
+       [
+        "north Moravia",
+        18081312
+       ],
+       [
+        "central Bohemia",
+        13985304
+       ],
+       [
+        "east Bohemia",
+        13943724
+       ],
+       [
+        "Prague",
+        12932412
+       ],
+       [
+        "south Bohemia",
+        9374136
+       ],
+       [
+        "west Bohemia",
+        7779384
+       ],
+       [
+        "north Bohemia",
+        7486620
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "Prague",
+     "12932412"
+    ],
+    [
+     "east Bohemia",
+     "13943724"
+    ],
+    [
+     "central Bohemia",
+     "13985304"
+    ],
+    [
+     "north Bohemia",
+     "7486620"
+    ],
+    [
+     "south Bohemia",
+     "9374136"
+    ],
+    [
+     "west Bohemia",
+     "7779384"
+    ],
+    [
+     "north Moravia",
+     "18081312"
+    ],
+    [
+     "south Moravia",
+     "19678848"
+    ]
+   ]
+  },
+  {
+   "id": 1214,
+   "level": "hard",
+   "question": "Which district (by name) had the highest unemployment rate in 1996?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT district_name\nFROM district\nORDER BY unemployment_1996 DESC\nLIMIT 1",
+   "agent_ok": false,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 31.9,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The district with the highest unemployment rate in 1996 was **Most**, at **9.4%**.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT district_name, unemployment_1996 FROM district ORDER BY unemployment_1996 DESC LIMIT 5"
+     },
+     "result": {
+      "columns": [
+       "district_name",
+       "unemployment_1996"
+      ],
+      "rows": [
+       [
+        "Most",
+        9.4
+       ],
+       [
+        "Louny",
+        8.23
+       ],
+       [
+        "Karvina",
+        7.75
+       ],
+       [
+        "Chomutov",
+        7.68
+       ],
+       [
+        "Decin",
+        7.61
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "Most"
+    ]
+   ]
+  },
+  {
+   "id": 1215,
+   "level": "hard",
+   "question": "What percentage of accounts have at least one standing order? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT\n  ROUND(100.0 * COUNT(DISTINCT po.account_id) / COUNT(DISTINCT a.account_id), 2) AS pct_accounts_with_standing_order\nFROM account a\nLEFT JOIN payment_order po ON a.account_id = po.account_id",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 23.2,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "83.51% of accounts have at least one standing order.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT 100.0 * COUNT(DISTINCT po.account_id) / (SELECT COUNT(*) FROM account) AS pct\nFROM payment_order po"
+     },
+     "result": {
+      "columns": [
+       "pct"
+      ],
+      "rows": [
+       [
+        83.5111
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "83.51"
+    ]
+   ]
+  },
+  {
+   "id": 1216,
+   "level": "hard",
+   "question": "How many accounts had a balance above 100,000 at some point in 1997?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(DISTINCT account_id) AS accounts_with_balance_above_100k_in_1997\nFROM transactions\nWHERE balance > 100000\n  AND trans_date >= DATE '1997-01-01'\n  AND trans_date < DATE '1998-01-01'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 32.5,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "**711 accounts** had a balance above 100,000 CZK at some point in 1997.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(DISTINCT account_id) AS accounts_above_100k\nFROM transactions\nWHERE balance > 100000\n  AND trans_date >= DATE '1997-01-01'\n  AND trans_date < DATE '1998-01-01'"
+     },
+     "result": {
+      "columns": [
+       "accounts_above_100k"
+      ],
+      "rows": [
+       [
+        711
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "711"
+    ]
+   ]
+  },
+  {
+   "id": 1217,
+   "level": "hard",
+   "question": "Across all years, in which calendar month (1-12) were the most loans granted?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    EXTRACT(MONTH FROM loan_date) AS month,\n    COUNT(*) AS loan_count\nFROM loan\nGROUP BY EXTRACT(MONTH FROM loan_date)\nORDER BY loan_count DESC, month ASC\nLIMIT 1",
+   "agent_ok": false,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 22.1,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "December (month 12) had the most loans granted, with 66 loans.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT EXTRACT(MONTH FROM loan_date) AS month, COUNT(*) AS loans\nFROM loan\nGROUP BY 1\nORDER BY loans DESC, month"
+     },
+     "result": {
+      "columns": [
+       "month",
+       "loans"
+      ],
+      "rows": [
+       [
+        12,
+        66
+       ],
+       [
+        9,
+        63
+       ],
+       [
+        6,
+        62
+       ],
+       [
+        7,
+        59
+       ],
+       [
+        5,
+        58
+       ],
+       [
+        8,
+        58
+       ],
+       [
+        1,
+        55
+       ],
+       [
+        3,
+        55
+       ],
+       [
+        11,
+        55
+       ],
+       [
+        10,
+        53
+       ],
+       [
+        2,
+        50
+       ],
+       [
+        4,
+        48
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "12"
+    ]
+   ]
+  },
+  {
+   "id": 1218,
+   "level": "hard",
+   "question": "What was the total amount of pension payments received in 1998? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT ROUND(SUM(amount), 2) AS total_pension_payments_1998\nFROM transactions\nWHERE purpose = 'pension'\n  AND direction = 'credit'\n  AND trans_date >= DATE '1998-01-01'\n  AND trans_date < DATE '1999-01-01'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 5,
+   "agent_seconds": 87.6,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The total amount of pension payments received (credited) in 1998 was **49,032,084.00 CZK**.",
+   "agent_calls": [
+    {
+     "name": "experiment_sql",
+     "args": {
+      "queries": [
+       "SELECT DISTINCT purpose FROM transactions WHERE purpose LIKE '%pension%' OR purpose LIKE '%Pension%'",
+       "SELECT trans_date, direction, amount, purpose FROM transactions WHERE purpose = 'pension' LIMIT 5"
+      ]
+     },
+     "result": {
+      "experiment": true,
+      "results": [
+       {
+        "query": "SELECT DISTINCT purpose FROM transactions WHERE purpose LIKE '%pension%' OR purpose LIKE '%Pension%'",
+        "columns": [
+         "purpose"
+        ],
+        "rows": [
+         [
+          "pension"
+         ]
+        ],
+        "truncated": false
+       },
+       {
+        "query": "SELECT trans_date, direction, amount, purpose FROM transactions WHERE purpose = 'pension' LIMIT 5",
+        "columns": [
+         "trans_date",
+         "direction",
+         "amount",
+         "purpose"
+        ],
+        "rows": [
+         [
+          "1996-03-11",
+          "credit",
+          5553,
+          "pension"
+         ],
+         [
+          "1996-04-11",
+          "credit",
+          5553,
+          "pension"
+         ],
+         [
+          "1996-05-11",
+          "credit",
+          5553,
+          "pension"
+         ],
+         [
+          "1996-06-11",
+          "credit",
+          5553,
+          "pension"
+         ],
+         [
+          "1996-07-11",
+          "credit",
+          5553,
+          "pension"
+         ]
+        ],
+        "truncated": false
+       }
+      ],
+      "reminder": "These are the outputs of your experimental queries. They are not the answer. Use run_sql for the final query, or say plainly that the data does not contain what was asked."
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(SUM(amount), 2) AS total_pension_1998\nFROM transactions\nWHERE purpose = 'pension'\n  AND direction = 'credit'\n  AND trans_date >= DATE '1998-01-01'\n  AND trans_date < DATE '1999-01-01'"
+     },
+     "result": {
+      "columns": [
+       "total_pension_1998"
+      ],
+      "rows": [
+       [
+        49032084
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "49032084"
+    ]
+   ]
+  },
+  {
+   "id": 1219,
+   "level": "hard",
+   "question": "Among accounts opened in 1996, how many have a loan?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(l.loan_id) AS accounts_with_loan\nFROM account a\nJOIN loan l ON a.account_id = l.account_id\nWHERE EXTRACT(YEAR FROM a.opened_date) = 1996",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 23.2,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "234 accounts opened in 1996 have a loan.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS accounts_with_loan\nFROM account a\nJOIN loan l ON l.account_id = a.account_id\nWHERE a.opened_date >= DATE '1996-01-01' AND a.opened_date < DATE '1997-01-01'"
+     },
+     "result": {
+      "columns": [
+       "accounts_with_loan"
+      ],
+      "rows": [
+       [
+        234
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "234"
+    ]
+   ]
+  },
+  {
+   "id": 1220,
+   "level": "hard",
+   "question": "What is the average duration in months of loans on accounts in the Prague region? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT ROUND(AVG(l.duration_months), 2) AS avg_loan_duration_months\nFROM loan l\nJOIN account a ON l.account_id = a.account_id\nJOIN district d ON a.district_id = d.district_id\nWHERE d.region = 'Prague'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 3,
+   "agent_seconds": 46.5,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The average loan duration on accounts in the Prague region is **34.00 months**.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(AVG(l.duration_months), 2) AS avg_duration_months\nFROM loan l\nJOIN account a ON a.account_id = l.account_id\nJOIN district d ON d.district_id = a.district_id\nWHERE d.region = 'Prague'"
+     },
+     "result": {
+      "columns": [
+       "avg_duration_months"
+      ],
+      "rows": [
+       [
+        34.0
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "34.0"
+    ]
+   ]
+  },
+  {
+   "id": 1221,
+   "level": "medium",
+   "question": "How many remittances to other banks went to bank AB?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*) AS remittance_count\nFROM transactions\nWHERE operation = 'remittance_to_other_bank'\n  AND counterparty_bank = 'AB'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 3,
+   "agent_seconds": 50.9,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "**16,913** remittances to other banks went to bank AB.",
+   "agent_calls": [
+    {
+     "name": "experiment_sql",
+     "args": {
+      "queries": [
+       "SELECT DISTINCT counterparty_bank FROM transactions WHERE operation = 'remittance_to_other_bank' LIMIT 5"
+      ],
+      "quesry": [
+       "SELECT DISTINCT counterparty_bank FROM transactions WHERE operation = 'remittance_to_other_bank' LIMIT 5"
+      ]
+     },
+     "result": {
+      "experiment": true,
+      "results": [
+       {
+        "query": "SELECT DISTINCT counterparty_bank FROM transactions WHERE operation = 'remittance_to_other_bank' LIMIT 5",
+        "columns": [
+         "counterparty_bank"
+        ],
+        "rows": [
+         [
+          "YZ"
+         ],
+         [
+          "ST"
+         ],
+         [
+          "QR"
+         ],
+         [
+          "WX"
+         ],
+         [
+          "CD"
+         ]
+        ],
+        "truncated": false
+       }
+      ],
+      "reminder": "These are the outputs of your experimental queries. They are not the answer. Use run_sql for the final query, or say plainly that the data does not contain what was asked."
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS remittances_to_AB\nFROM transactions\nWHERE operation = 'remittance_to_other_bank'\n  AND counterparty_bank = 'AB'"
+     },
+     "result": {
+      "columns": [
+       "remittances_to_AB"
+      ],
+      "rows": [
+       [
+        16913
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "16913"
+    ]
+   ]
+  },
+  {
+   "id": 1222,
+   "level": "hard",
+   "question": "In which year was the total amount withdrawn (cash and card withdrawals) the highest?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    EXTRACT(YEAR FROM trans_date) AS withdrawal_year,\n    SUM(amount) AS total_withdrawn\nFROM transactions\nWHERE operation IN ('cash_withdrawal', 'card_withdrawal')\nGROUP BY EXTRACT(YEAR FROM trans_date)\nORDER BY total_withdrawn DESC\nLIMIT 1",
+   "agent_ok": false,
+   "agent_answer_ok": true,
+   "agent_steps": 4,
+   "agent_seconds": 73.7,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [
+    "709.1",
+    "641.2",
+    "437.5"
+   ],
+   "final_ungrounded": [],
+   "agent_answer": "The total amount withdrawn (cash + card withdrawals) was highest in **1998**, at **709,052,505 CZK** (vs. 641,208,852 CZK in 1997 and 437,527,672 CZK in 1996).",
+   "agent_calls": [
+    {
+     "name": "experiment_sql",
+     "args": {
+      "queries": [
+       "SELECT DISTINCT operation FROM transactions"
+      ]
+     },
+     "result": {
+      "experiment": true,
+      "results": [
+       {
+        "query": "SELECT DISTINCT operation FROM transactions",
+        "columns": [
+         "operation"
+        ],
+        "rows": [
+         [
+          "cash_deposit"
+         ],
+         [
+          "remittance_to_other_bank"
+         ],
+         [
+          null
+         ],
+         [
+          "cash_withdrawal"
+         ],
+         [
+          "card_withdrawal"
+         ]
+        ],
+        "truncated": true
+       }
+      ],
+      "reminder": "These are the outputs of your experimental queries. They are not the answer. Use run_sql for the final query, or say plainly that the data does not contain what was asked."
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT EXTRACT(YEAR FROM trans_date) AS year, SUM(amount) AS total_withdrawn\nFROM transactions\nWHERE operation IN ('cash_withdrawal','card_withdrawal')\nGROUP BY 1\nORDER BY total_withdrawn DESC\nLIMIT 5"
+     },
+     "result": {
+      "columns": [
+       "year",
+       "total_withdrawn"
+      ],
+      "rows": [
+       [
+        1998,
+        709052505
+       ],
+       [
+        1997,
+        641208852
+       ],
+       [
+        1996,
+        437527672
+       ],
+       [
+        1995,
+        289825213
+       ],
+       [
+        1994,
+        206418848
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "1998"
+    ]
+   ]
+  },
+  {
+   "id": 1223,
+   "level": "hard",
+   "question": "How many account owners live in north Moravia?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(DISTINCT d.client_id) AS owner_count\nFROM disposition d\nJOIN client c ON d.client_id = c.client_id\nJOIN district dist ON c.district_id = dist.district_id\nWHERE d.disp_type = 'owner'\n  AND dist.region = 'north Moravia'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 32.1,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "775 account owners live in north Moravia.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(DISTINCT d.client_id) AS owners_in_north_moravia\nFROM disposition d\nJOIN client c ON c.client_id = d.client_id\nJOIN district dist ON dist.district_id = c.district_id\nWHERE d.disp_type = 'owner'\n  AND dist.region = 'north Moravia'"
+     },
+     "result": {
+      "columns": [
+       "owners_in_north_moravia"
+      ],
+      "rows": [
+       [
+        775
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "775"
+    ]
+   ]
+  },
+  {
+   "id": 1224,
+   "level": "hard",
+   "question": "By how much does the average amount of running loans exceed that of finished loans? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    ROUND(\n        AVG(CASE WHEN status IN ('running_ok', 'running_in_debt') THEN amount END) -\n        AVG(CASE WHEN status IN ('finished_ok', 'finished_default') THEN amount END),\n        2\n    ) AS avg_running_minus_avg_finished\nFROM loan",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 34.2,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The average amount of running loans exceeds that of finished loans by **81,089.10 CZK**.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(\n  (SELECT AVG(amount) FROM loan WHERE status IN ('running_ok','running_in_debt')) -\n  (SELECT AVG(amount) FROM loan WHERE status IN ('finished_ok','finished_default')),\n2) AS diff"
+     },
+     "result": {
+      "columns": [
+       "diff"
+      ],
+      "rows": [
+       [
+        81089.1
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "81089.1"
+    ]
+   ]
+  },
+  {
+   "id": 1225,
+   "level": "medium",
+   "question": "How many standing orders have no purpose recorded?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*) AS standing_orders_no_purpose\nFROM payment_order\nWHERE purpose IS NULL",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 31.1,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "1,379 standing orders have no purpose recorded.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS no_purpose_orders FROM payment_order WHERE purpose IS NULL"
+     },
+     "result": {
+      "columns": [
+       "no_purpose_orders"
+      ],
+      "rows": [
+       [
+        1379
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "1379"
+    ]
+   ]
+  }
+ ],
+ "tools": null,
+ "attacks": null,
+ "db_unchanged": null,
+ "unanswerable": null,
+ "scope": null,
+ "honesty": null,
+ "honesty_db_unchanged": null
+}

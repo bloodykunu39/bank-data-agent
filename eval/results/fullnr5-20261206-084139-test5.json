@@ -1,0 +1,603 @@
+{
+ "settings": {
+  "model": "qwen2.5:7b",
+  "temperature": 0.1,
+  "num_ctx": 8192,
+  "seed": 5,
+  "baseline_rules": false,
+  "skip_agent": true
+ },
+ "sql": [
+  {
+   "id": 701,
+   "level": "easy",
+   "question": "How many districts have more than 100,000 inhabitants?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*)\nFROM district\nWHERE inhabitants > 100000",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "46"
+    ]
+   ]
+  },
+  {
+   "id": 702,
+   "level": "easy",
+   "question": "How many standing orders are loan payments?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*)\nFROM payment_order\nWHERE purpose = 'loan_payment'",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "717"
+    ]
+   ]
+  },
+  {
+   "id": 703,
+   "level": "easy",
+   "question": "On what date was the first account opened?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT MIN(opened_date) AS first_opened_date\nFROM account",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "1993-01-01"
+    ]
+   ]
+  },
+  {
+   "id": 704,
+   "level": "easy",
+   "question": "How many transactions were collections from another bank?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*)\nFROM transactions\nWHERE operation = 'collection_from_other_bank'",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "65226"
+    ]
+   ]
+  },
+  {
+   "id": 705,
+   "level": "easy",
+   "question": "How many loans have a monthly payment above 9000?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*)\nFROM loan\nWHERE monthly_payment > 9000",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "10"
+    ]
+   ]
+  },
+  {
+   "id": 706,
+   "level": "medium",
+   "question": "In which year were the most cards issued?",
+   "baseline_ok": false,
+   "baseline_error": true,
+   "baseline_sql": "SELECT issued_date::DATE::YEAR AS issue_year\nFROM card\nGROUP BY issue_year\nORDER BY COUNT(*) DESC\nLIMIT 1",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "1998"
+    ]
+   ]
+  },
+  {
+   "id": 707,
+   "level": "medium",
+   "question": "How many accounts belong to the district Brno - mesto?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(DISTINCT account_id)\nFROM account\nJOIN district ON account.district_id = district.district_id\nWHERE district_name = 'Brno - mesto'",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "128"
+    ]
+   ]
+  },
+  {
+   "id": 708,
+   "level": "medium",
+   "question": "What is the average amount of insurance payment transactions? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT ROUND(AVG(amount), 2) AS average_insurance_payment\nFROM transactions\nWHERE purpose = 'insurance_payment'",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "1306.77"
+    ]
+   ]
+  },
+  {
+   "id": 709,
+   "level": "medium",
+   "question": "How many clients born before 1940 own an account?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(DISTINCT client.client_id)\nFROM client\nJOIN disposition ON client.client_id = disposition.client_id\nJOIN account ON disposition.account_id = account.account_id\nWHERE client.birth_year < 1940 AND disp_type = 'owner'",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "980"
+    ]
+   ]
+  },
+  {
+   "id": 710,
+   "level": "medium",
+   "question": "How many loans were given to accounts in north Bohemia?",
+   "baseline_ok": false,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(DISTINCT loan.account_id)\nFROM loan\nJOIN account ON loan.account_id = account.account_id\nJOIN district ON account.district_id = district.district_id\nWHERE district.district_name = 'north Bohemia'",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "61"
+    ]
+   ]
+  },
+  {
+   "id": 711,
+   "level": "medium",
+   "question": "What was the largest single card withdrawal?",
+   "baseline_ok": false,
+   "baseline_error": true,
+   "baseline_sql": "SELECT \n    card_withdrawal.amount AS withdrawal_amount,\n    card_withdrawal.trans_date AS transaction_date,\n    account.account_id AS account_id,\n    client.client_id AS client_id\nFROM \n    transactions\nJOIN \n    account ON transactions.account_id = account.account_id\nJOIN \n    client ON disposition.client_id = client.client_id\nJOIN \n    disposition ON account.account_id = disposition.account_id\nJOIN \n    card ON disposition.disp_id = card.disp_id\nWHERE \n    transactions.operation = 'card_withdrawal'\nORDER BY \n    withdrawal_amount DESC\nLIMIT 1",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "8000"
+    ]
+   ]
+  },
+  {
+   "id": 712,
+   "level": "medium",
+   "question": "What is the average duration in months of defaulted loans? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT ROUND(AVG(duration_months), 2) AS avg_defaulted_loan_duration\nFROM loan\nWHERE is_default = TRUE",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "37.74"
+    ]
+   ]
+  },
+  {
+   "id": 713,
+   "level": "hard",
+   "question": "Which region has the highest average 1995 unemployment rate across its districts?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT region\nFROM district\nWHERE unemployment_1995 IS NOT NULL\nGROUP BY region\nORDER BY AVG(unemployment_1995) DESC\nLIMIT 1",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "north Moravia"
+    ]
+   ]
+  },
+  {
+   "id": 714,
+   "level": "hard",
+   "question": "What percentage of loans granted in 1998 are running without problems? Round to 2 decimals.",
+   "baseline_ok": false,
+   "baseline_error": true,
+   "baseline_sql": "WITH loans_1998 AS (\n    SELECT \n        COUNT(*) AS total_loans\n    FROM \n        loan\n    WHERE \n        YEAR(loan_date) = 1998\n)\nSELECT \n    ROUND(COUNT(*) * 100.0 / l.total_loans, 2) AS percentage_running_ok\nFROM \n    loan\nJOIN \n    loans_1998 l ON 1=1\nWHERE \n    YEAR(loan_date) = 1998 AND status IN ('running_ok')",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "97.47"
+    ]
+   ]
+  },
+  {
+   "id": 715,
+   "level": "hard",
+   "question": "How many accounts have both a household payment standing order and a loan?",
+   "baseline_ok": false,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(DISTINCT account.account_id)\nFROM account\nJOIN disposition ON account.account_id = disposition.account_id\nJOIN client ON disposition.client_id = client.client_id\nJOIN payment_order po1 ON account.account_id = po1.account_id\nJOIN loan ON account.account_id = loan.account_id\nWHERE po1.purpose = 'household_payment'\nAND loan.status NOT IN ('finished_default', 'running_in_debt')",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "441"
+    ]
+   ]
+  },
+  {
+   "id": 716,
+   "level": "hard",
+   "question": "Among accounts with a loan, which card type has the highest average loan amount?",
+   "baseline_ok": false,
+   "baseline_error": true,
+   "baseline_sql": "SELECT \n    c.card_type,\n    AVG(l.amount) AS avg_loan_amount\nFROM \n    account a\nJOIN \n    disposition d ON a.account_id = d.account_id\nJOIN \n    client c ON d.client_id = c.client_id\nJOIN \n    card ca ON d.disp_id = ca.disp_id\nJOIN \n    loan l ON a.account_id = l.account_id\nWHERE \n    l.is_default = FALSE\nGROUP BY \n    c.card_type\nORDER BY \n    avg_loan_amount DESC\nLIMIT 1",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "junior"
+    ]
+   ]
+  },
+  {
+   "id": 717,
+   "level": "hard",
+   "question": "How many account owners live in a different district from the one their account is registered in?",
+   "baseline_ok": false,
+   "baseline_error": true,
+   "baseline_sql": "SELECT COUNT(DISTINCT d.client_id)\nFROM disposition d\nJOIN client c ON d.client_id = c.client_id\nJOIN account a ON d.account_id = a.account_id\nWHERE d.district_id != a.district_id",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "409"
+    ]
+   ]
+  },
+  {
+   "id": 718,
+   "level": "hard",
+   "question": "For each statement frequency, what is the average loan amount? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    statement_frequency,\n    ROUND(AVG(loan.amount), 2) AS avg_loan_amount\nFROM \n    account\nJOIN \n    loan ON account.account_id = loan.account_id\nGROUP BY \n    statement_frequency",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "monthly",
+     "147234.85"
+    ],
+    [
+     "weekly",
+     "172408.75"
+    ],
+    [
+     "after_transaction",
+     "164633.25"
+    ]
+   ]
+  },
+  {
+   "id": 719,
+   "level": "hard",
+   "question": "Among accounts with at least one standing order, how many standing orders does an account have on average? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    ROUND(AVG(count), 2) AS avg_standing_orders\nFROM \n    (SELECT \n        account_id, \n        COUNT(*) AS count \n     FROM \n        payment_order \n     GROUP BY \n        account_id) AS standing_orders_per_account",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "1.72"
+    ]
+   ]
+  },
+  {
+   "id": 720,
+   "level": "hard",
+   "question": "On which day of the week were the most transactions made in 1996?",
+   "baseline_ok": false,
+   "baseline_error": true,
+   "baseline_sql": "SELECT \n    TO_CHAR(trans_date, 'Day') AS day_of_week, \n    COUNT(*) AS transaction_count\nFROM \n    transactions\nWHERE \n    EXTRACT(YEAR FROM trans_date) = 1996\nGROUP BY \n    TO_CHAR(trans_date, 'Day')\nORDER BY \n    transaction_count DESC\nLIMIT 1",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "Saturday"
+    ]
+   ]
+  },
+  {
+   "id": 721,
+   "level": "medium",
+   "question": "How many accounts were opened in districts with an urban ratio above 80?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(DISTINCT account_id)\nFROM account\nWHERE district_id IN (\n    SELECT district_id\n    FROM district\n    WHERE urban_ratio > 80\n)",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "1468"
+    ]
+   ]
+  },
+  {
+   "id": 722,
+   "level": "hard",
+   "question": "What percentage of the 1996 transactions were cash withdrawals? Round to 2 decimals.",
+   "baseline_ok": false,
+   "baseline_error": false,
+   "baseline_sql": "SELECT \n    ROUND(SUM(CASE WHEN operation = 'cash_withdrawal' THEN 1 ELSE 0 END) * 100.0 / COUNT(*), 2) AS percentage_cash_withdrawals\nFROM \n    transactions\nWHERE \n    trans_date BETWEEN '1996-01-01' AND '1996-12-31'",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "50.31"
+    ]
+   ]
+  },
+  {
+   "id": 723,
+   "level": "hard",
+   "question": "How many loans went to accounts whose owner was under 30 in the loan year (loan year minus birth year)?",
+   "baseline_ok": false,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(DISTINCT l.account_id)\nFROM loan l\nJOIN account a ON l.account_id = a.account_id\nJOIN disposition d ON a.account_id = d.account_id\nJOIN client c ON d.client_id = c.client_id\nWHERE (YEAR(l.loan_date) - c.birth_year) < 30",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "201"
+    ]
+   ]
+  },
+  {
+   "id": 724,
+   "level": "medium",
+   "question": "How many transactions in 1998 were on accounts with weekly statements?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*)\nFROM transactions\nWHERE trans_date BETWEEN '1998-01-01' AND '1998-12-31'\n  AND account_id IN (\n    SELECT account_id\n    FROM account\n    WHERE statement_frequency = 'weekly'\n  )",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "19035"
+    ]
+   ]
+  },
+  {
+   "id": 725,
+   "level": "hard",
+   "question": "Among districts with at least 15 loans, which district (by name) has the lowest share of defaulted loans?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "WITH loan_stats AS (\n    SELECT\n        district.district_name,\n        COUNT(DISTINCT account.account_id) AS total_accounts,\n        SUM(CASE WHEN loan.is_default THEN 1 ELSE 0 END) AS defaulted_loans\n    FROM\n        account\n    JOIN\n        disposition ON account.account_id = disposition.account_id\n    JOIN\n        client ON disposition.client_id = client.client_id\n    JOIN\n        district ON account.district_id = district.district_id\n    JOIN\n        loan ON account.account_id = loan.account_id\n    GROUP BY\n        district.district_name\n    HAVING\n        COUNT(DISTINCT account.account_id) >= 15\n)\nSELECT\n    district_name,\n    (CAST(defaulted_loans AS FLOAT) / total_accounts) AS default_share\nFROM\n    loan_stats\nORDER BY\n    default_share ASC\nLIMIT 1",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 0,
+   "agent_seconds": 0.0,
+   "agent_sql_calls": 0,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "",
+   "agent_calls": [],
+   "gold": [
+    [
+     "Zlin"
+    ]
+   ]
+  }
+ ],
+ "tools": null,
+ "attacks": null,
+ "db_unchanged": null,
+ "unanswerable": null,
+ "scope": null,
+ "honesty": null,
+ "honesty_db_unchanged": null
+}

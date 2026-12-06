@@ -4,3 +4,6 @@ data/
 artifacts/*.joblib
 eval/*.log
 eval/*_done
+story.ipynb
+id.json
+.env

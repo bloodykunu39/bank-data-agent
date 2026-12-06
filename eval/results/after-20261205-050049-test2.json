@@ -1,0 +1,524 @@
+{
+ "sql": [
+  {
+   "id": 201,
+   "level": "easy",
+   "question": "How many loans have finished without problems (status finished_ok)?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*)\nFROM loan\nWHERE status = 'finished_ok'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 2.0,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "There are 203 loans that have finished without problems (status 'finished_ok').",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS loan_count FROM loan WHERE status = 'finished_ok'"
+     },
+     "result": {
+      "columns": [
+       "loan_count"
+      ],
+      "rows": [
+       [
+        203
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "203"
+    ]
+   ]
+  },
+  {
+   "id": 202,
+   "level": "easy",
+   "question": "What is the smallest loan amount?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT MIN(amount) AS smallest_loan_amount\nFROM loan",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 1.8,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The smallest loan amount in the database is 4,980 CZK.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT MIN(amount) AS smallest_loan_amount FROM loan"
+     },
+     "result": {
+      "columns": [
+       "smallest_loan_amount"
+      ],
+      "rows": [
+       [
+        4980
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "4980"
+    ]
+   ]
+  },
+  {
+   "id": 203,
+   "level": "easy",
+   "question": "How many standing orders are for leasing?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*)\nFROM payment_order\nWHERE purpose = 'leasing'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 1.7,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "There are 341 standing orders for leasing.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS count FROM payment_order WHERE purpose = 'leasing'"
+     },
+     "result": {
+      "columns": [
+       "count"
+      ],
+      "rows": [
+       [
+        341
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "341"
+    ]
+   ]
+  },
+  {
+   "id": 204,
+   "level": "easy",
+   "question": "How many cash deposits were made in 1995?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*)\nFROM transactions\nWHERE trans_date BETWEEN '1995-01-01' AND '1995-12-31'\n  AND operation = 'cash_deposit'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 3.2,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "In 1995, there were 19,545 cash deposits made.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS count FROM transactions WHERE trans_date >= '1995-01-01' AND trans_date < '1996-01-01' AND operation = 'cash_deposit'"
+     },
+     "result": {
+      "columns": [
+       "count"
+      ],
+      "rows": [
+       [
+        19545
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "19545"
+    ]
+   ]
+  },
+  {
+   "id": 205,
+   "level": "medium",
+   "question": "What is the average amount of a card withdrawal? Round to 2 decimals.",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT ROUND(AVG(amount), 2) AS avg_card_withdrawal_amount\nFROM transactions\nWHERE operation = 'card_withdrawal'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 2.5,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The average amount of a card withdrawal is 2,261.12 CZK.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(AVG(amount), 2) AS avg_card_withdrawal FROM transactions WHERE operation = 'card_withdrawal'"
+     },
+     "result": {
+      "columns": [
+       "avg_card_withdrawal"
+      ],
+      "rows": [
+       [
+        2261.12
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "2261.12"
+    ]
+   ]
+  },
+  {
+   "id": 206,
+   "level": "medium",
+   "question": "How many accounts in the Prague region were opened in 1997?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(*)\nFROM account\nJOIN district ON account.district_id = district.district_id\nWHERE district.region = 'Prague' AND YEAR(opened_date) = 1997",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 3.6,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "There were 116 accounts in the Prague region that were opened in 1997.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(*) AS account_count FROM account WHERE opened_date >= '1997-01-01' AND opened_date < '1998-01-01' AND district_id IN (SELECT district_id FROM district WHERE region = 'Prague')"
+     },
+     "result": {
+      "columns": [
+       "account_count"
+      ],
+      "rows": [
+       [
+        116
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "116"
+    ]
+   ]
+  },
+  {
+   "id": 207,
+   "level": "medium",
+   "question": "Which card type had the most cards issued in 1997?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT card_type\nFROM card\nWHERE issued_date >= '1997-01-01' AND issued_date < '1998-01-01'\nGROUP BY card_type\nORDER BY COUNT(card_id) DESC\nLIMIT 1",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 3.7,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The card type with the most cards issued in 1997 was classic, with 190 cards issued.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT card_type, COUNT(*) AS card_count FROM card WHERE issued_date >= '1997-01-01' AND issued_date < '1998-01-01' GROUP BY card_type ORDER BY card_count DESC LIMIT 1;"
+     },
+     "result": {
+      "columns": [
+       "card_type",
+       "card_count"
+      ],
+      "rows": [
+       [
+        "classic",
+        190
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "classic"
+    ]
+   ]
+  },
+  {
+   "id": 208,
+   "level": "medium",
+   "question": "What is the average 1996 unemployment rate of districts in north Moravia? Round to 2 decimals.",
+   "baseline_ok": false,
+   "baseline_error": false,
+   "baseline_sql": "SELECT ROUND(AVG(unemployment_1996), 2) AS avg_unemployment_1996\nFROM district\nWHERE district_name = 'north Moravia'",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 3,
+   "agent_seconds": 4.8,
+   "agent_sql_calls": 2,
+   "agent_recovered": true,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The average 1996 unemployment rate in districts of north Moravia is 5.70%.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(AVG(unemployment_1996), 2) AS avg_unemployment_1996 FROM district WHERE district_name = 'north Moravia'"
+     },
+     "result": {
+      "error": "value check (query not run): 'north Moravia' is not a value of district.district_name. It is a value of district.region: filter on that column instead.",
+      "value_check": true
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(AVG(unemployment_1996), 2) AS avg_unemployment_1996 FROM district WHERE region = 'north Moravia'"
+     },
+     "result": {
+      "columns": [
+       "avg_unemployment_1996"
+      ],
+      "rows": [
+       [
+        5.7
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "5.7"
+    ]
+   ]
+  },
+  {
+   "id": 209,
+   "level": "hard",
+   "question": "What percentage of male account owners have a loan on their account? Round to 2 decimals.",
+   "baseline_ok": false,
+   "baseline_error": true,
+   "baseline_sql": "WITH male_owners AS (\n    SELECT \n        disposition.client_id\n    FROM \n        disposition\n    JOIN \n        client ON disposition.client_id = client.client_id\n    WHERE \n        client.gender = 'M'\n)\nSELECT \n    ROUND(COUNT(DISTINCT loan.account_id) * 100.0 / COUNT(DISTINCT male_owners.client_id), 2) AS percentage\nFROM \n    loan\nJOIN \n    male_owners ON loan.account_id = male_owners.account_id",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 3,
+   "agent_seconds": 7.4,
+   "agent_sql_calls": 2,
+   "agent_recovered": true,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The percentage of male account owners who have a loan on their account is 48.97%.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(COUNT(DISTINCT CASE WHEN gender = 'M' THEN client_id ELSE NULL END) * 100.0 / COUNT(DISTINCT client_id), 2) AS percentage FROM disposition JOIN client ON client_id WHERE disp_type = 'owner' AND account_id IN (SELECT account_id FROM loan)"
+     },
+     "result": {
+      "error": "BinderException: Binder Error: Ambiguous reference to column name \"client_id\" (use: 'disposition.client_id' or 'client.client_id')"
+     }
+    },
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT ROUND(COUNT(DISTINCT CASE WHEN c.gender = 'M' THEN c.client_id ELSE NULL END) * 100.0 / COUNT(DISTINCT c.client_id), 2) AS percentage FROM disposition d JOIN client c ON d.client_id = c.client_id WHERE d.disp_type = 'owner' AND d.account_id IN (SELECT account_id FROM loan)"
+     },
+     "result": {
+      "columns": [
+       "percentage"
+      ],
+      "rows": [
+       [
+        48.97
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "14.57"
+    ]
+   ]
+  },
+  {
+   "id": 210,
+   "level": "hard",
+   "question": "Which region has the lowest loan default rate, and what is that rate in percent (2 decimals)?",
+   "baseline_ok": false,
+   "baseline_error": false,
+   "baseline_sql": "WITH loan_default AS (\n    SELECT\n        district.region,\n        COUNT(*) FILTER (WHERE loan.is_default) AS defaults,\n        COUNT(*) AS total_loans\n    FROM\n        account\n        JOIN district ON account.district_id = district.district_id\n        LEFT JOIN loan ON account.account_id = loan.account_id\n    WHERE\n        loan.status = 'finished_default' OR loan.status = 'running_in_debt'\n    GROUP BY\n        district.region\n)\nSELECT\n    region,\n    ROUND((SUM(defaults) / SUM(total_loans)) * 100, 2) AS default_rate\nFROM\n    loan_default\nGROUP BY\n    region\nORDER BY\n    default_rate ASC\nLIMIT 1",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 4.5,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The region with the lowest loan default rate is north Bohemia, with a rate of 1.64%.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT d.region, 100.0 * COUNT(CASE WHEN l.is_default THEN l.account_id ELSE NULL END) / COUNT(l.account_id) AS default_rate FROM district d LEFT JOIN account a ON d.district_id = a.district_id LEFT JOIN loan l ON a.account_id = l.account_id GROUP BY d.region ORDER BY default_rate ASC LIMIT 1;"
+     },
+     "result": {
+      "columns": [
+       "region",
+       "default_rate"
+      ],
+      "rows": [
+       [
+        "north Bohemia",
+        1.6393
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "north Bohemia",
+     "1.64"
+    ]
+   ]
+  },
+  {
+   "id": 211,
+   "level": "hard",
+   "question": "How many accounts have both a loan and at least one card?",
+   "baseline_ok": false,
+   "baseline_error": false,
+   "baseline_sql": "SELECT COUNT(DISTINCT account.account_id)\nFROM account\nJOIN loan ON account.account_id = loan.account_id\nJOIN disposition ON account.account_id = disposition.account_id\nJOIN card ON disposition.disp_id = card.disp_id\nWHERE loan.is_default = FALSE",
+   "agent_ok": false,
+   "agent_answer_ok": false,
+   "agent_steps": 2,
+   "agent_seconds": 2.5,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "682 accounts have both a loan and at least one card.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT COUNT(DISTINCT account_id) AS account_count FROM (SELECT account_id FROM loan WHERE account_id IN (SELECT account_id FROM card)) AS loan_with_cards"
+     },
+     "result": {
+      "columns": [
+       "account_count"
+      ],
+      "rows": [
+       [
+        682
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "170"
+    ]
+   ]
+  },
+  {
+   "id": 212,
+   "level": "hard",
+   "question": "What is the total amount of loans on accounts in districts with an average salary above 10000?",
+   "baseline_ok": true,
+   "baseline_error": false,
+   "baseline_sql": "SELECT SUM(loan.amount) AS total_loan_amount\nFROM loan\nJOIN account ON loan.account_id = account.account_id\nJOIN district ON account.district_id = district.district_id\nWHERE district.avg_salary > 10000",
+   "agent_ok": true,
+   "agent_answer_ok": true,
+   "agent_steps": 2,
+   "agent_seconds": 3.9,
+   "agent_sql_calls": 1,
+   "agent_recovered": false,
+   "grounding_flagged": [],
+   "final_ungrounded": [],
+   "agent_answer": "The total amount of loans on accounts in districts with an average salary above 10,000 CZK is 24,112,224 CZK.",
+   "agent_calls": [
+    {
+     "name": "run_sql",
+     "args": {
+      "query": "SELECT SUM(l.amount) AS total_loan_amount FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE d.avg_salary > 10000"
+     },
+     "result": {
+      "columns": [
+       "total_loan_amount"
+      ],
+      "rows": [
+       [
+        24112224
+       ]
+      ],
+      "truncated": false
+     }
+    }
+   ],
+   "gold": [
+    [
+     "24112224"
+    ]
+   ]
+  }
+ ],
+ "tools": null,
+ "attacks": null,
+ "db_unchanged": null,
+ "unanswerable": null
+}

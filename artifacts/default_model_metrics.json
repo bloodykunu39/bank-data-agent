@@ -1,10 +1,10 @@
 {
   "n_loans": 682,
   "n_defaults": 76,
-  "lgbm_auc_oof": 0.9168,
-  "lgbm_auc_fold_mean": 0.9193,
-  "lgbm_auc_fold_std": 0.026,
-  "lgbm_pr_auc_oof": 0.759,
-  "logreg_auc_oof": 0.8883,
+  "lgbm_auc_oof": 0.9167,
+  "lgbm_auc_fold_mean": 0.9186,
+  "lgbm_auc_fold_std": 0.0294,
+  "lgbm_pr_auc_oof": 0.7618,
+  "logreg_auc_oof": 0.8889,
   "base_rate": 0.1114
 }
