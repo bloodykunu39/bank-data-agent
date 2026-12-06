@@ -1357,3 +1357,16 @@ Quick check on Groq (test6, temp 0.1, agent and baseline both on
     (daily / per-minute) and when it resets, and suggests the local model,
     instead of retrying for minutes (2 retries in the app, 12 in scripts).
     Checked live while the daily limit was used up.
+
+
+────────────────────────────────────────────────────────────────────────────
+✅ STEP 15b · SQL playground in the app (user request)        2026-12-06 15:10
+────────────────────────────────────────────────────────────────────────────
+  • New tab "🧪 SQL playground": users run their own query through the same
+    execute_sql as the agent (guardrail, database without personal data,
+    read-only, 10 s limit), up to 200 rows; schema shown for reference; no
+    model involved. Each run_sql in "How it got this" has a button that copies
+    the agent's query into the playground.
+  • Checked with AppTest: normal query → 8 rows; birth_date and DELETE →
+    blocked; misspelled column → hint with the real columns; empty result on
+    an existing loan → "DOES exist" note; copy button fills the box.
