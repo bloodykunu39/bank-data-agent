@@ -200,18 +200,30 @@ ollama pull qwen2.5:7b
 
 python scripts/load_data.py          # downloads Berka -> data/bank.duckdb, and the agent's copy without personal data
 python -m bank_agent.credit_model    # trains the default model -> artifacts/
-python -m pytest -q tests            # 94 tests
+python -m pytest -q tests            # 106 tests
+streamlit run app.py                 # chat in the browser (local Ollama by default, Groq optional)
 python ask.py "Which region has the most accounts?"   # or just `python ask.py` for a chat with follow-ups
 python -m eval.run_eval              # dev set + tool routing + attacks + unanswerable
 python -m eval.run_eval --part test5 # also: holdout, test2, test3, test4, unanswerable2/3, honesty
 bash scripts/run_repeats.sh 1 2 3 4 5 && python -m eval.repeats_summary   # repeated runs (~90 min)
 ```
 
+**Optional: Groq instead of the local model.** The agent runs on local Ollama (`qwen2.5:7b`) by default, and all evaluation results above are measured there. To use Groq's hosted `qwen/qwen3.8-27b` instead (much faster per question), put your key in a `.env` file in the project folder (git-ignored):
+
+```bash
+GROQ_API_KEY="XXX"    # where XXX is your key
+```
+
+Then pick Groq in the app's sidebar, or set `BANK_BACKEND=groq` for `ask.py` and the evaluation. The app checks the key before chatting and says what to fix if it is missing or wrong. With Groq, questions, the schema and query results are sent to Groq; the agent's database has no personal data. On Groq's free tier (8,000 tokens per minute, 200,000 per day) a single question is fast, but evaluation runs are throttled and one test set of 25 questions uses about a day's tokens.
+
 ## Project layout
 
 ```text
+app.py             Streamlit chat app (backend choice, setup checks, shows the queries behind each answer)
+ask.py             command-line chat
 bank_agent/
   agent.py         agent loop, system prompt, answer checks
+  llm.py           one chat() for local Ollama (default) and Groq; key and setup checks
   checks.py        feedback computed in code: error hints, value check, result checks, existence check
   baseline.py      single-attempt text-to-SQL baseline
   tools.py         tool definitions and execution

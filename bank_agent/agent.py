@@ -13,13 +13,14 @@ import re
 import time
 from dataclasses import dataclass, field
 
-import ollama
+import ollama  # noqa: F401  (tests replace ollama.chat; llm.chat calls it for the local backend)
 
+from . import llm
 from .db import SCHEMA_DOC
 from .checks import unknown_terms
 from .tools import TOOL_SPECS, call_tool
 
-MODEL = "qwen2.5:7b"
+MODEL = llm.MODEL  # qwen2.5:7b locally; BANK_BACKEND=groq / BANK_MODEL to change
 MAX_STEPS = 8
 MAX_EXPERIMENTS = 2  # experiment_sql calls per question; they do not use up the MAX_STEPS turns
 # BANK_TEMPERATURE / BANK_SEED override the defaults, for repeated evaluation runs only.
@@ -156,8 +157,9 @@ def _prior_results(history: list) -> list:
 
 def run_agent(question: str, model: str = MODEL, max_steps: int = MAX_STEPS,
               grounding: bool = True, verbose: bool = False,
-              history: list | None = None) -> AgentResult:
-    """`history`: messages from earlier turns (see Chat); omit for a single question."""
+              history: list | None = None, backend: str | None = None) -> AgentResult:
+    """`history`: messages from earlier turns (see Chat); omit for a single question.
+    `backend`: 'ollama' (default) or 'groq'; `model` must then be a model of that backend."""
     history = history or []
     prior = _prior_results(history)
     messages = [{"role": "system", "content": SYSTEM_PROMPT}, *history,
@@ -174,7 +176,7 @@ def run_agent(question: str, model: str = MODEL, max_steps: int = MAX_STEPS,
     step, limit = 0, max_steps
     while step < limit:  # each experiment_sql call adds one turn, so it does not use up MAX_STEPS
         step += 1
-        msg = ollama.chat(model=model, messages=messages, tools=TOOL_SPECS, options=OPTIONS).message
+        msg = llm.chat(model=model, messages=messages, tools=TOOL_SPECS, options=OPTIONS, backend=backend)
         messages.append(msg)
         if not msg.tool_calls and not msg.content.strip():
             # a malformed tool call can be swallowed by the parser, leaving an empty reply
@@ -262,8 +264,8 @@ class Chat:
     MAX_TURNS = 4
     MAX_CHARS = 14_000  # rough budget for history (the 8192-token window also holds the system prompt)
 
-    def __init__(self, model: str = MODEL):
-        self.model = model
+    def __init__(self, model: str = MODEL, backend: str | None = None):
+        self.model, self.backend = model, backend
         self.turns: list[list] = []
 
     def reset(self):
@@ -274,6 +276,6 @@ class Chat:
         while len(self.turns) > 1 and sum(len(str(m)) for t in self.turns for m in t) > self.MAX_CHARS:
             self.turns.pop(0)
         history = [m for t in self.turns for m in t]
-        result = run_agent(question, model=self.model, history=history, **kwargs)
+        result = run_agent(question, model=self.model, history=history, backend=self.backend, **kwargs)
         self.turns.append(result.turn)
         return result

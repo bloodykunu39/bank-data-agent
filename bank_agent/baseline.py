@@ -4,7 +4,7 @@ import os
 import re
 import time
 
-import ollama
+from . import llm
 
 from .agent import MODEL, OPTIONS, RULE_CALC, RULE_JOINS, RULE_MEASURE
 from .db import SCHEMA_DOC
@@ -27,7 +27,7 @@ def extract_sql(text: str) -> str:
 
 def run_baseline(question: str, model: str = MODEL) -> dict:
     start = time.time()
-    reply = ollama.chat(model=model, options=OPTIONS, messages=[
-        {"role": "system", "content": PROMPT}, {"role": "user", "content": question}]).message.content
+    reply = llm.chat(model=model, options=OPTIONS, messages=[
+        {"role": "system", "content": PROMPT}, {"role": "user", "content": question}]).content
     sql = extract_sql(reply)
     return {"sql": sql, "result": execute_sql(sql), "seconds": time.time() - start}

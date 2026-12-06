@@ -17,9 +17,12 @@ Baseline = the single-attempt text-to-SQL baseline: one query, no retries, no fe
 │   🟡 scope: off-topic 75/75 declined; q1016 on-topic now fails 5/5
 │      (plan announced, no tool called); 2/50 runs hung 30 min
 │   🟡 7.2 s per question (4.3 s before experiment_sql, +68%)
-│ Committed: 8e35c02 (to step 11); steps 12–14 in a local commit (no push).
+│ Committed: 8e35c02 (to step 11), 86a06e9 (12–14), step 15 (no push).
 │ Audits: #1–#9 🟡 CONCERNS, all corrections logged
-│ Now:   ⏸️ audit #9 decision: no agent changes until the user is back;
+│ STEP 15: Groq optional backend + Streamlit app (local stays default)
+│   Groq (1 run, test6): baseline 25/25, agent answers 25/25; free tier
+│   allows ~1 test6 run per day (200k tokens/day)
+│ Now:   agent-change decisions (steps 13–14 regressions) wait for the user;
 │        README updated; local commit of steps 13–14 (no push)
 └──────────────────────────────────────────────────────────────────────────
 
@@ -1305,3 +1308,52 @@ DECISION (audit #9, user away): option (i). No agent or prompt changes, no
   trigger-note revert (that trades unanswerable4 against honesty: the user's
   call). README updated with STEP 14 and the known issues. Local commit of
   steps 13–14 allowed (records the evaluated code); never push.
+
+
+════════════════════════════════════════════════════════════════════════════
+✅ STEP 15 · Groq as an optional backend + Streamlit chat app      2026-12-06 14:00
+════════════════════════════════════════════════════════════════════════════
+Why
+  • User request: local Ollama stays first (default, and the backend every
+    result in this log is measured on); users may pick Groq for speed.
+What changed (agent behaviour on Ollama unchanged: same prompt, loop, tools)
+  • bank_agent/llm.py: one chat() for both backends. Groq replies are turned
+    into Ollama's shape, history into OpenAI's (tool-call ids). A tool call
+    Groq rejects server-side ("tool_use_failed") becomes the same empty reply
+    Ollama's parser gives, so the loop's existing retry handles it.
+    BANK_BACKEND=groq / BANK_MODEL for scripts; result files record backend.
+  • Key handling: GROQ_API_KEY from .env (git-ignored) or the environment,
+    re-read on every check, never printed. groq_status() tells missing /
+    wrong (401) / unreachable apart; ollama_status() checks Ollama + model.
+  • app.py (streamlit run app.py): local by default, Groq in the sidebar
+    with a privacy note. Missing or wrong key → chat disabled and the
+    instruction: add GROQ_API_KEY="XXX" to .env, where XXX is your key, then
+    "Check again". Ollama down → how to start it. Each answer shows its SQL,
+    result rows, experiments and grounding flags. Switching backend starts
+    a new conversation (the two store history differently).
+  • Tests: tests/test_llm.py (+5) → 111 passed. App checked with Streamlit's
+    AppTest: default = local; no key and a fake key both show the error +
+    the GROQ_API_KEY line with the chat disabled; real question answered
+    on both backends ("88 clients have a gold card", correct on both).
+Groq facts (free tier, measured)
+  • qwen/qwen3.8-27b: one agent question 1.3 s (local ≈ 12 s); tool calls
+    work. Limits: 8,000 tokens/min and 1,000 requests (per day, it seems),
+    so bulk evaluation is throttled; a full 5-seed run does not fit a day.
+Quick check on Groq (test6, temp 0.1, agent and baseline both on
+  qwen3.8-27b, file grq1-*): ONLY 1 SEED. Seed 2 stopped at q1208 on Groq's
+  free-tier DAILY limit, 200,000 tokens (not known before): one test6 run
+  uses about all of it. So this is a single run, not a measurement.
+  • Execution accuracy: baseline 25/25, agent 20/25. Final answers: agent
+    25/25 correct. All 5 agent "misses" (q1206, 1211, 1214, 1217, 1222)
+    are the strict scorer: the last query returns the right row first plus
+    extra rows for context (top 5 / all months); the answer is right. The
+    scorer is left as it is (strict on purpose; changing it now would break
+    comparability with every earlier run).
+  • Local, same set, temp 0.1 (full1/full2): agent 19/25, baseline 20/25.
+    The 27B model lifts both; the baseline alone gets everything right.
+  • Speed: 40.6 s per agent question in the batch run, almost all of it
+    waiting on the 8,000 tokens/min limit; one question alone ≈ 1.3 s.
+  • App fix after this: on a Groq rate limit the app now says which limit
+    (daily / per-minute) and when it resets, and suggests the local model,
+    instead of retrying for minutes (2 retries in the app, 12 in scripts).
+    Checked live while the daily limit was used up.

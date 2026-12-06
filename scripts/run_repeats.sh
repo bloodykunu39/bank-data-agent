@@ -19,7 +19,7 @@ run() {  # run <prefix> <part> <extra args...>
   local prefix=$1 part=$2; shift 2
   echo "$(date '+%F %H:%M:%S') start $prefix $part" >> "$LOG"
   local rc=0
-  timeout 1800 $PY -u -m eval.run_eval --part "$part" "$@" >> "$LOG" 2>&1 || rc=$?
+  timeout ${PART_TIMEOUT:-1800} $PY -u -m eval.run_eval --part "$part" "$@" >> "$LOG" 2>&1 || rc=$?
   if [ "$rc" -eq 0 ]; then
     (cd eval/results && for f in 2026*-$part.*; do mv "$f" "$prefix-$f"; done)
     echo "$(date '+%F %H:%M:%S') done  $prefix $part" >> "$LOG"

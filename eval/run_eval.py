@@ -375,7 +375,7 @@ def main():
     OUT_DIR.mkdir(exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     (OUT_DIR / f"{stamp}-{args.part}.json").write_text(json.dumps(
-        {"settings": {"model": MODEL, **__import__("bank_agent.agent", fromlist=["OPTIONS"]).OPTIONS,
+        {"settings": {"model": MODEL, "backend": __import__("bank_agent.llm", fromlist=["BACKEND"]).BACKEND, **__import__("bank_agent.agent", fromlist=["OPTIONS"]).OPTIONS,
                       "baseline_rules": __import__("os").environ.get("BANK_BASELINE_RULES", "1") != "0",
                       "skip_agent": args.skip_agent},
          "sql": sql, "tools": tools, "attacks": attacks, "db_unchanged": db_unchanged,
