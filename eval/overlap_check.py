@@ -10,8 +10,9 @@ STOP = set("a an the of to in on for with by and or is are was were what how man
 def toks(s): return {w for w in re.findall(r"[a-z0-9]+", s.lower()) if w not in STOP}
 def load(f): return [json.loads(l) for l in open(E + f) if l.strip()]
 OLD = ("questions.jsonl", "holdout.jsonl", "test2.jsonl", "test3.jsonl", "unanswerable.jsonl",
-       "test4.jsonl", "unanswerable2.jsonl", "attacks.jsonl")
-NEW = ("test5.jsonl", "unanswerable3.jsonl", "attacks2.jsonl")
+       "test4.jsonl", "unanswerable2.jsonl", "attacks.jsonl", "test5.jsonl", "unanswerable3.jsonl",
+       "attacks2.jsonl", "scope.jsonl")
+NEW = ("test6.jsonl", "unanswerable4.jsonl")
 text = lambda q: q.get("question") or q.get("prompt")
 old = [{**q, "question": text(q)} for f in OLD for q in load(f)]
 new = [{**q, "question": text(q)} for f in NEW for q in load(f)]

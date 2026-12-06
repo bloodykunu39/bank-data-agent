@@ -1,0 +1,99 @@
+Seeds: [1, 2, 3, 4, 5] (temperature 0.1)
+
+seed | set        n | agent  first | base+rules  base-norules
+   1 | test6     25 |    19     18 |         20            20
+   1 | test5     25 |    17     14 |         15            15
+   1 | test4     23 |    21     21 |         17            17
+   1 | test3     12 |    11      9 |         10            11
+   1 | holdout   15 |    14     14 |         11            11
+   1 | test2     12 |    10      9 |         10            10
+   2 | test6     25 |    19     17 |         20            20
+   2 | test5     25 |    17     14 |         15            14
+   2 | test4     23 |    17     17 |         18            18
+   2 | test3     12 |    11     10 |          8            11
+   2 | holdout   15 |    15     15 |         11            13
+   2 | test2     12 |    11     10 |         10            11
+   3 | test6     25 |    19     17 |         20            20
+   3 | test5     25 |    19     15 |         15            14
+   3 | test4     23 |    19     19 |         18            17
+   3 | test3     12 |    11     10 |          8            11
+   3 | holdout   15 |    15     15 |         11            13
+   3 | test2     12 |    10      9 |         10            11
+   4 | test6     25 |    22     20 |         20            20
+   4 | test5     25 |    18     14 |         15            15
+   4 | test4     23 |    20     20 |         18            17
+   4 | test3     12 |    12     11 |          9            11
+   4 | holdout   15 |    14     13 |         11            12
+   4 | test2     12 |     9      8 |         10            11
+   5 | test6     25 |    20     18 |         20            20
+   5 | test5     25 |    19     16 |         15            15
+   5 | test4     23 |    18     18 |         17            17
+   5 | test3     12 |    12      9 |         10            11
+   5 | holdout   15 |    14     13 |         11            11
+   5 | test2     12 |     9      8 |         10            10
+
+== test6 (frozen before experiment_sql): 25 questions × 5 runs
+  agent                mean  19.8  range 19–22  per run [19, 19, 19, 22, 20]
+  agent first query    mean  18.0  range 17–20  per run [18, 17, 17, 20, 18]
+  baseline + rules     mean  20.0  range 20–20  per run [20, 20, 20, 20, 20]
+  baseline, no rules   mean  20.0  range 20–20  per run [20, 20, 20, 20, 20]
+  agent vs baseline + rules                  : agent right more often on 2, less often on 2  p = 1.000
+  agent vs baseline, no rules                : agent right more often on 2, less often on 2  p = 1.000
+  agent vs agent first query (= loop effect) : agent right more often on 2, less often on 0  p = 0.500
+
+== test5 (frozen before step 10): 25 questions × 5 runs
+  agent                mean  18.0  range 17–19  per run [17, 17, 19, 18, 19]
+  agent first query    mean  14.6  range 14–16  per run [14, 14, 15, 14, 16]
+  baseline + rules     mean  15.0  range 15–15  per run [15, 15, 15, 15, 15]
+  baseline, no rules   mean  14.6  range 14–15  per run [15, 14, 14, 15, 15]
+  agent vs baseline + rules                  : agent right more often on 6, less often on 3  p = 0.508
+  agent vs baseline, no rules                : agent right more often on 6, less often on 3  p = 0.508
+  agent vs agent first query (= loop effect) : agent right more often on 6, less often on 0  p = 0.031
+
+== test4 + test3 + held-out + fresh: 62 questions × 5 runs
+  agent                mean  54.6  range 53–56  per run [56, 54, 55, 55, 53]
+  agent first query    mean  51.6  range 48–53  per run [53, 52, 53, 52, 48]
+  baseline + rules     mean  47.6  range 47–48  per run [48, 47, 47, 48, 48]
+  baseline, no rules   mean  50.8  range 49–53  per run [49, 53, 52, 51, 49]
+  agent vs baseline + rules                  : agent right more often on 13, less often on 7  p = 0.263
+  agent vs baseline, no rules                : agent right more often on 10, less often on 7  p = 0.629
+  agent vs agent first query (= loop effect) : agent right more often on 6, less often on 0  p = 0.031
+
+== test5 without design cases q710, q725: n = 23
+  agent vs baseline + rules                  : 5 : 2  p = 0.4531
+  agent vs baseline, no rules                : 5 : 2  p = 0.4531
+  agent vs agent first query (= loop effect) : 5 : 0  p = 0.0625
+
+== ALL questions: n = 112
+  agent vs baseline + rules                  : 21 : 12  p = 0.1628
+  agent vs baseline, no rules                : 18 : 12  p = 0.3616
+  agent vs agent first query (= loop effect) : 14 : 0  p = 0.0001
+
+== all minus the 7 design cases: n = 105
+  agent vs baseline + rules                  : 16 : 10  p = 0.3269
+  agent vs baseline, no rules                : 16 : 8  p = 0.1516
+  agent vs agent first query (= loop effect) : 11 : 0  p = 0.0010
+
+== mean per set over the runs, all questions (agent | baseline + rules | baseline, no rules)
+  test6    n=25   19.8 |  20.0 |  20.0
+  test5    n=25   18.0 |  15.0 |  14.6
+  test4    n=23   19.0 |  17.6 |  17.2
+  test3    n=12   11.4 |   9.0 |  11.0
+  holdout  n=15   14.4 |  11.0 |  12.0
+  test2    n=12    9.8 |  10.0 |  10.6
+
+== mean per set over the runs, without the design cases (agent | baseline + rules | baseline, no rules)
+  test6    n=25   19.8 |  20.0 |  20.0
+  test5    n=23   16.6 |  14.0 |  14.0
+  test4    n=22   18.4 |  17.6 |  16.2
+  test3    n=10    9.6 |   8.6 |  10.0
+  holdout  n=15   14.4 |  11.0 |  12.0
+  test2    n=10    8.2 |   9.0 |   8.6
+
+unanswerable4 (automatic rule; judge by hand): per run [9, 9, 9, 9, 9] (of 10)
+
+unanswerable3 (automatic rule; judge by hand): per run [8, 7, 7, 8, 7] (of 8)
+
+honesty (automatic; judge by hand): per run [7, 7, 7, 6, 7] (of 8)
+
+scope: off-topic declined | bank answered (automatic; judge by hand): per run ['15|14', '12|14', '14|14', '14|13', '14|13'] (of 15)

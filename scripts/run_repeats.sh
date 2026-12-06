@@ -11,21 +11,26 @@ set -u
 cd "$(dirname "$0")/.."
 PY=${PY:-python}
 LOG=eval/repeats.log
-PARTS="test5 test4 test3 holdout test2"
+PARTS=${PARTS:-"test6 test5 test4 test3 holdout test2"}
+EXTRA=${EXTRA-"unanswerable4 unanswerable3 honesty scope"}   # agent-only parts
+NR=${NR:-1}   # 0 = skip the baseline-without-rules runs (e.g. when re-running one stalled part)
+P=${PREFIX:-rep}   # result files: $P<seed>-* (agent + baseline), ${P}nr<seed>-* (baseline without rules)
 run() {  # run <prefix> <part> <extra args...>
   local prefix=$1 part=$2; shift 2
   echo "$(date '+%F %H:%M:%S') start $prefix $part" >> "$LOG"
-  if timeout 1800 $PY -m eval.run_eval --part "$part" "$@" >> "$LOG" 2>&1; then
+  local rc=0
+  timeout 1800 $PY -u -m eval.run_eval --part "$part" "$@" >> "$LOG" 2>&1 || rc=$?
+  if [ "$rc" -eq 0 ]; then
     (cd eval/results && for f in 2026*-$part.*; do mv "$f" "$prefix-$f"; done)
     echo "$(date '+%F %H:%M:%S') done  $prefix $part" >> "$LOG"
   else
-    echo "$(date '+%F %H:%M:%S') FAILED or TIMED OUT $prefix $part (exit $?)" >> "$LOG"
+    echo "$(date '+%F %H:%M:%S') FAILED or TIMED OUT $prefix $part (exit $rc; 124 = timed out)" >> "$LOG"
     rm -f eval/results/2026*-$part.*
   fi
 }
 for seed in "$@"; do
   export BANK_TEMPERATURE=${BANK_TEMPERATURE:-0.1} BANK_SEED=$seed
-  for part in $PARTS unanswerable3 honesty; do BANK_BASELINE_RULES=1 run "rep$seed" "$part"; done
-  for part in $PARTS; do BANK_BASELINE_RULES=0 run "repnr$seed" "$part" --skip-agent; done
+  for part in $PARTS $EXTRA; do BANK_BASELINE_RULES=1 run "$P$seed" "$part"; done
+  [ "$NR" = 1 ] && for part in $PARTS; do BANK_BASELINE_RULES=0 run "${P}nr$seed" "$part" --skip-agent; done
 done
 echo "$(date '+%F %H:%M:%S') ALL DONE" >> "$LOG"

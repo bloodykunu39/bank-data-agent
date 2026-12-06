@@ -202,6 +202,62 @@ def enrich_error(sql: str, error: str) -> str:
     return error + hint
 
 
+# ---- terms in a question that the data does not know (trigger for experiment_sql) ----------
+WORD = re.compile(r"[a-z]+")
+# Everyday English and analysis words that are not data concepts. Tuned on the older question sets
+# only (dev, held-out, fresh test, test3-5, scope, unanswerable 1-3), never on test6/unanswerable4.
+GENERIC_WORDS = set("""a an the of to in on for with by and or is are was were be been what how many which who whose
+when where does do did have has had their there than that this these those at as from per give list name round decimals
+decimal each every all any some most least more less fewer few highest lowest largest smallest biggest top bottom first
+last average mean median total sum count number percentage percent share rate ratio proportion between among across
+within over under above after before during since until year years month months day days week weeks date dates
+time times calendar quarter overall ever still currently current yet only also both either other another same different
+show tell get find compute calculate determine describe summarize overview quick something interesting kind kinds type
+types like such bank banks data database record records recorded people person customer customers user users value
+values amount amounts money whose own owned owns ownership hold held holds belong belongs belonging linked link using use
+used make made new old it its they them we our you your me my he she his her one two three ten hundred thousand differ
+difference compare common popular busy large small big low high male female males females men women man woman
+gender born birth age aged young live lives living lived named registered receive receives received paid pay pays
+charged charge ended end ends given give gave granted grant went go goes saw see can could would should rather single
+longest shortest fewest greatest terms term point points negative positive distinct unique minus plus divided incoming
+outgoing non yyyy mm without problem problems risk versus vs""".split())
+
+
+def _variants(w: str) -> set[str]:
+    v = {w}
+    for suf, rep in (("ies", "y"), ("es", ""), ("s", ""), ("ed", ""), ("ed", "e"), ("ing", ""), ("ing", "e")):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            v.add(w[: -len(suf)] + rep)
+    return v
+
+
+_vocab: set[str] = set()
+
+
+def unknown_terms(question: str) -> list[str]:
+    """Words in the question that appear nowhere in the schema text, the table and column names
+    or the categorical values, and are not everyday words: e.g. 'closed' in 'How many accounts
+    were closed in 1997?'. The agent is then nudged to check with experiment_sql first."""
+    _load()
+    if not _vocab:
+        from .db import SCHEMA_DOC
+        words = WORD.findall(SCHEMA_DOC.lower())
+        for t, cols in _columns.items():
+            words += [t] + [p for c in cols for p in c.split("_")]
+        for vals in _categories.values():
+            for v in vals:
+                words += WORD.findall(str(v).lower())
+        _vocab.update(x for w in words for x in _variants(w))
+    out = []
+    for w in WORD.findall(question.lower()):
+        if len(w) < 3 or w in out:
+            continue
+        if any(x in _vocab or x in GENERIC_WORDS for x in _variants(w)):
+            continue
+        out.append(w)
+    return out
+
+
 def _owner_tables(col: exp.Column, aliases: dict[str, str]) -> list[str]:
     if col.table:
         t = aliases.get(col.table.lower())

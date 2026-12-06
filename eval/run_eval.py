@@ -335,7 +335,7 @@ def summarize(sql, tools, attacks, db_unchanged, unanswerable=None, honesty=None
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--part", choices=["all", "sql", "holdout", "test2", "test3", "test4", "test5", "unanswerable", "unanswerable2",
-                                       "unanswerable3", "honesty", "scope", "tools", "attacks"], default="all")
+                                       "unanswerable3", "unanswerable4", "test6", "honesty", "scope", "tools", "attacks"], default="all")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--skip-agent", action="store_true", help="SQL parts: run only the baseline")
     args = ap.parse_args()
@@ -353,6 +353,10 @@ def main():
         print("SQL questions (test4, frozen before the step-6 changes)"); sql = eval_sql("test4.jsonl", args.limit, args.skip_agent)
     if args.part == "test5":
         print("SQL questions (test5, frozen before the step-10 fixes)"); sql = eval_sql("test5.jsonl", args.limit, args.skip_agent)
+    if args.part == "test6":
+        print("SQL questions (test6, frozen before experiment_sql)"); sql = eval_sql("test6.jsonl", args.limit, args.skip_agent)
+    if args.part == "unanswerable4":
+        print("Unanswerable questions (set 4)"); unanswerable = eval_unanswerable("unanswerable4.jsonl")
     if args.part == "unanswerable3":
         print("Unanswerable questions (set 3)"); unanswerable = eval_unanswerable("unanswerable3.jsonl")
     if args.part == "scope":

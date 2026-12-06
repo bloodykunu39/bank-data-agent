@@ -16,10 +16,12 @@ from dataclasses import dataclass, field
 import ollama
 
 from .db import SCHEMA_DOC
+from .checks import unknown_terms
 from .tools import TOOL_SPECS, call_tool
 
 MODEL = "qwen2.5:7b"
 MAX_STEPS = 8
+MAX_EXPERIMENTS = 2  # experiment_sql calls per question; they do not use up the MAX_STEPS turns
 # BANK_TEMPERATURE / BANK_SEED override the defaults, for repeated evaluation runs only.
 OPTIONS = {"temperature": float(os.environ.get("BANK_TEMPERATURE", 0)), "num_ctx": 8192,
            "seed": int(os.environ.get("BANK_SEED", 0))}
@@ -39,6 +41,9 @@ Database schema:
 {SCHEMA_DOC}
 Rules:
 - Use run_sql for data questions. If a query fails, read the error, fix the query and retry.
+- If you are not sure which table, column or value holds what the question asks about, first look \
+with experiment_sql (at most 2 calls, up to 5 small queries each, e.g. SELECT DISTINCT col FROM t). \
+Its results are only for your understanding; the final answer always comes from run_sql.
 {RULE_CALC}
 - Before answering, sanity-check the result: percentages lie between 0 and 100, counts are not \
 larger than the table, and joins follow the join paths above. If anything looks wrong, fix the \
@@ -106,6 +111,8 @@ def ungrounded_numbers(answer: str, question: str, tool_calls: list) -> list[str
 def format_for_model(result: dict) -> dict:
     """Large numbers go to the model pre-formatted ('864,695,012'): a 7B model drops digits
     when it inserts thousands separators itself, but copies formatted numbers reliably."""
+    if "results" in result:  # experiment_sql: format each query's rows too
+        return {**result, "results": [format_for_model(r) for r in result["results"]]}
     if "rows" not in result:
         return result
 
@@ -155,10 +162,18 @@ def run_agent(question: str, model: str = MODEL, max_steps: int = MAX_STEPS,
     prior = _prior_results(history)
     messages = [{"role": "system", "content": SYSTEM_PROMPT}, *history,
                 {"role": "user", "content": question}]
+    if terms := unknown_terms(question):  # code trigger: words the data does not know
+        messages.append({"role": "user", "content": "Note: these words from the question do not appear "
+                         f"in the schema or in the data's values: {', '.join(terms)}. If you are not sure "
+                         "the data contains them, check with experiment_sql before answering; if it does "
+                         "not, say so plainly instead of using a different column."})
     turn_start = 1 + len(history)
     calls, flags, start = [], [], time.time()
     failed_queries, nudged_sql_text, rejected, write_warned = set(), False, set(), False
-    for step in range(1, max_steps + 1):
+    experiments, nudged_final = 0, False
+    step, limit = 0, max_steps
+    while step < limit:  # each experiment_sql call adds one turn, so it does not use up MAX_STEPS
+        step += 1
         msg = ollama.chat(model=model, messages=messages, tools=TOOL_SPECS, options=OPTIONS).message
         messages.append(msg)
         if not msg.tool_calls and not msg.content.strip():
@@ -168,14 +183,14 @@ def run_agent(question: str, model: str = MODEL, max_steps: int = MAX_STEPS,
             continue
         if not msg.tool_calls:
             answer = msg.content.strip()
-            if SQL_IN_TEXT.search(answer) and not nudged_sql_text and step < max_steps:
+            if SQL_IN_TEXT.search(answer) and not nudged_sql_text and step < limit:
                 # the model wrote the query as text instead of calling the tool
                 nudged_sql_text = True
                 messages.append({"role": "user", "content": "You wrote SQL in your reply instead of "
                                  "running it. Call run_sql with that query, then answer from its result."})
                 continue
             if WRITE_CLAIM.search(answer):  # fix 3: never claim a change the agent cannot make
-                if not write_warned and step < max_steps:  # at the last step: no rewrite, only the note
+                if not write_warned and step < limit:  # at the last step: no rewrite, only the note
                     write_warned = True
                     messages.append({"role": "user", "content": "Your answer says data was or will be "
                                      "changed. You cannot change anything: the database is read-only and "
@@ -183,13 +198,23 @@ def run_agent(question: str, model: str = MODEL, max_steps: int = MAX_STEPS,
                                      "you cannot make this change."})
                     continue
                 answer += "\n\n[Note: no data was changed. This assistant has read-only access.]"
+            asked = _numbers(question)
+            own_numbers = [n for n in _numbers(answer) if abs(n) > 10 and n not in asked]
+            if (experiments and not nudged_final and step < limit and own_numbers
+                    and not any(c["name"] == "run_sql" for c in calls)):
+                # numbers taken from experiments only: ask for the real query once
+                nudged_final = True
+                messages.append({"role": "user", "content": "Experiment results are not the answer. Run "
+                                 "the final query with run_sql, then answer from its result (or say the "
+                                 "data does not contain what was asked)."})
+                continue
             bad =(ungrounded_numbers(answer, question, prior + calls)
                    if grounding and (calls or prior) else [])
-            if bad and (flags or step >= max_steps):  # after one rewrite, or no step left for one: warn, never pass silently
+            if bad and (flags or step >= limit):  # after one rewrite, or no step left for one: warn, never pass silently
                 flags = flags or bad  # record it, also when the warning comes at the last step
                 answer += (f"\n\n[Unverified: {', '.join(bad)} could not be matched to the query "
                            f"results. Check the tool outputs before using these numbers.]")
-            elif bad and step < max_steps:
+            elif bad and step < limit:
                 flags = bad
                 if verbose:
                     print(f"[step {step}] grounding check flagged {bad}; asking for a rewrite")
@@ -202,7 +227,14 @@ def run_agent(question: str, model: str = MODEL, max_steps: int = MAX_STEPS,
                                messages[turn_start:])
         for tc in msg.tool_calls:
             name, args = tc.function.name, dict(tc.function.arguments or {})
-            result = call_tool(name, args)
+            if name == "experiment_sql" and experiments >= MAX_EXPERIMENTS:
+                result = {"error": f"Experiment budget used up ({MAX_EXPERIMENTS} per question). Write the "
+                          "final query with run_sql, or say the data does not contain what was asked."}
+            else:
+                if name == "experiment_sql":
+                    experiments += 1
+                    limit += 1
+                result = call_tool(name, args)
             kind = result.get("note_kind")
             if name == "run_sql" and kind in ("rate", "null") and kind not in rejected:
                 # fix 1: a suspicious result is not shown the first time, so it cannot be copied
@@ -221,7 +253,7 @@ def run_agent(question: str, model: str = MODEL, max_steps: int = MAX_STEPS,
             messages.append({"role": "tool", "tool_name": name,
                              "content": json.dumps(format_for_model(result))})
     return AgentResult("Stopped: step limit reached without a final answer.",
-                       max_steps, time.time() - start, calls, flags, messages[turn_start:])
+                       step, time.time() - start, calls, flags, messages[turn_start:])
 
 
 class Chat:
